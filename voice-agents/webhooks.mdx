@@ -1,0 +1,54 @@
+---
+title: "Webhooks"
+description: "Tell your own system when a conversation ends."
+---
+
+## Add one
+
+In Studio, open **Settings → Webhooks** and choose **Add endpoint**. Give it a name, your `https://` address and a request type: `GET`, `POST`, `PATCH` or `PUT`.
+
+## When it is sent
+
+| Event | Meaning |
+| --- | --- |
+| `conversation.completed` | The conversation finished. |
+| `conversation.disconnected` | It ended early, or nobody answered. |
+| `conversation.failed` | It did not work. |
+
+## What you receive
+
+Two fields: `event`, and `payload` as a JSON string. `GET` sends them in the address. The others send them as form fields, not as a JSON body.
+
+```json
+{
+  "event": "conversation.completed",
+  "conversation_id": "a28e7071-508e-4d45-8887-085531aafaba",
+  "agent_id": "YOUR_AGENT_ID",
+  "conversation_type": "TELEPHONY",
+  "conversation_status": "COMPLETED",
+  "conversation_duration": 142,
+  "conversation_recording_url": null,
+  "calling_type": "OUTBOUND",
+  "to_mobile_number": "+14155550123",
+  "from_mobile_number": "+14155550999",
+  "is_test_call": false,
+  "conversation_transcript": [],
+  "conversation_analysis": []
+}
+```
+
+Some fields can be empty. A `conversation_type` of `DAILY` is a call from a web browser.
+
+To get the full record, use the `conversation_id` with [Get a conversation](/api-reference/public/get-conversation):
+
+```bash
+curl "https://api.eigi.ai/v1/public/conversations/CONVERSATION_ID" \
+  -H "X-API-Key: $EIGI_API_KEY"
+```
+
+## Good to know
+
+- Reply with any `2xx` code as soon as you can, then do your work.
+- If your server does not accept it, Eigi tries four times in all, ten seconds apart. You may get the same event twice.
+- **Recent deliveries** on the same page shows each try and the reply it got.
+- Webhooks are not signed. Use an address that is hard to guess, and fetch the conversation from the API before you act on it.

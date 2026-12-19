@@ -1,0 +1,60 @@
+---
+title: "Chat in the terminal"
+description: "Start, continue and steer a chat without leaving your terminal."
+---
+
+## Open a chat
+
+| Run | To |
+| --- | --- |
+| `eigi` | Start a chat in this folder |
+| `eigi resume --last` | Continue your last chat |
+| `eigi sessions list` | Find an older chat |
+| `eigi resume <id>` | Continue that chat |
+| `eigi --worktree` | Start in a separate copy of your repository |
+
+## Inside a chat
+
+| Type or press | To |
+| --- | --- |
+| `@` | Add a file |
+| `/model` | Change the model |
+| `/permissions`, or **Shift+Tab** | Change how much Eigi asks: Plan, Ask first or Auto |
+| `/goal` | Give Eigi an outcome to work towards |
+| `/review` | Review your code changes |
+| `/undo` | Put back the files the last reply changed |
+| `/connect` | Connect WhatsApp, Telegram, Slack or Discord |
+| `/usage` | See your spending and balance |
+| `/help` | See every command |
+
+## Choose a model
+
+```bash
+eigi models list
+```
+
+```bash
+eigi models use <provider/model>
+```
+
+## Use a server
+
+Save a Linux server once. Then start chats on it from your own terminal.
+
+```bash
+eigi remote-env add my-server --ssh user@example.com
+```
+
+```bash
+eigi --environment my-server
+```
+
+Eigi installs itself on the server the first time.
+
+## Fix a problem
+
+```bash
+eigi doctor
+```
+
+It checks your setup and tells you what to do next.

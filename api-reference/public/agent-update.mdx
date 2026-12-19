@@ -8,7 +8,7 @@ description: "Update an existing agent — only provided fields are modified"
 
 Update an existing agent's configuration. Only the fields you provide will be updated — all other settings remain unchanged.
 
-If `prompt_content` is provided, a new version of the agent's internal prompt is automatically created.
+If `prompt_content` is provided, a new version of the agent's own prompt is automatically created.
 If `call_analysis_prompt.custom_prompt` is provided, a new version of the analysis prompt is automatically created before the agent is updated.
 
 Only send `call_analysis_enabled`, `call_analysis_prompt`, and `call_analysis_schema` when you explicitly want to configure call analysis. If `call_analysis_enabled` is `true`, provide `call_analysis_prompt` as well.
@@ -108,7 +108,7 @@ All fields are optional. Only provided fields will be updated.
 
   <Expandable title="properties">
     <ParamField body="provider_name" type="string" required>
-      TTS provider: `CARTESIA`, `DEEPGRAM`, `ELEVENLABS`, `SARVAM`, `GOOGLE`, `HUME`, or `GROK`.
+      TTS provider: `CARTESIA`, `DEEPGRAM`, `ELEVENLABS`, `SARVAM`, `GOOGLE`, or `GROK`.
     </ParamField>
     <ParamField body="model_name" type="string" required>
       Model name for the TTS provider.
@@ -151,7 +151,7 @@ All fields are optional. Only provided fields will be updated.
 </ParamField>
 
 <ParamField body="prompt_content" type="string">
-  New prompt content — creates a new version of the agent's internal prompt.
+  New prompt content — creates a new version of the agent's own prompt.
 </ParamField>
 
 <ParamField body="prompt" type="object">

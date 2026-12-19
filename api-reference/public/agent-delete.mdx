@@ -1,12 +1,12 @@
 ---
 title: "Delete Agent"
 openapi: "/api-reference/openapi.json DELETE /v1/public/agents/{agent_id}"
-description: "Permanently delete an agent and its associated internal prompt"
+description: "Permanently delete an agent and its own prompt"
 ---
 
 ## Overview
 
-Permanently delete an agent. This also deletes the agent's internal prompt (if one was auto-created via `prompt_content`).
+Permanently delete an agent. This also deletes the prompt that was created with it, if there is one.
 
 <Warning>
   This action cannot be undone. The agent and all its configuration will be permanently removed.

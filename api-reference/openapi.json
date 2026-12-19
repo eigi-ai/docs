@@ -41,11 +41,6 @@
         "scheme": "bearer",
         "description": "The owning account's Studio API key in the Authorization header."
       },
-      "BoardToken": {
-        "type": "http",
-        "scheme": "bearer",
-        "description": "Paired board credential. Key-bound boards must also send a fresh DPoP proof."
-      },
       "GitHubSignature": {
         "type": "apiKey",
         "in": "header",
@@ -571,7 +566,7 @@
           "model_name": {
             "type": "string",
             "description": "Model name for the STT provider",
-            "example": "nova-2"
+            "example": "nova-3"
           },
           "language": {
             "type": "string",
@@ -606,7 +601,7 @@
           "model_name": {
             "type": "string",
             "description": "Model name for the selected LLM provider",
-            "example": "gpt-4o"
+            "example": "gpt-5.4-mini"
           },
           "params": {
             "type": "object",
@@ -652,7 +647,6 @@
               "ELEVENLABS",
               "SARVAM",
               "GOOGLE",
-              "HUME",
               "GROK"
             ],
             "description": "TTS provider name"
@@ -660,7 +654,7 @@
           "model_name": {
             "type": "string",
             "description": "Model name for the TTS provider",
-            "example": "sonic-2"
+            "example": "sonic-3.6"
           },
           "language": {
             "type": "string",
@@ -960,7 +954,7 @@
           },
           "prompt_content": {
             "type": "string",
-            "description": "Inline prompt content \u2014 auto-creates an internal prompt for the agent"
+            "description": "Inline prompt content \u2014 creates a prompt that belongs to this agent"
           },
           "prompt": {
             "type": "object",
@@ -1155,7 +1149,7 @@
           },
           "prompt_content": {
             "type": "string",
-            "description": "New prompt content \u2014 creates a new version of the agent's internal prompt"
+            "description": "New prompt content \u2014 creates a new version of the agent's own prompt"
           },
           "prompt": {
             "type": "object",
@@ -3289,20 +3283,20 @@
                     "agent_category": "Customer Service",
                     "stt": {
                       "provider_name": "DEEPGRAM",
-                      "model_name": "nova-2",
+                      "model_name": "nova-3",
                       "language": "en",
                       "params": {}
                     },
                     "llm": {
                       "provider_name": "OPENAI",
-                      "model_name": "gpt-4o",
+                      "model_name": "gpt-5.4-mini",
                       "params": {
                         "temperature": 0.7
                       }
                     },
                     "tts": {
                       "provider_name": "CARTESIA",
-                      "model_name": "sonic-2",
+                      "model_name": "sonic-3.6",
                       "language": "en",
                       "voice_id": "a0e99841-438c-4a64-b679-ae501e7d6091",
                       "params": {
@@ -3343,7 +3337,7 @@
                     "agent_category": "Customer Service",
                     "stt": {
                       "provider_name": "DEEPGRAM",
-                      "model_name": "nova-2",
+                      "model_name": "nova-3",
                       "language": "en",
                       "params": {}
                     },
@@ -3358,7 +3352,7 @@
                     },
                     "tts": {
                       "provider_name": "CARTESIA",
-                      "model_name": "sonic-2",
+                      "model_name": "sonic-3.6",
                       "language": "en",
                       "voice_id": "a0e99841-438c-4a64-b679-ae501e7d6091",
                       "params": {
@@ -3606,7 +3600,7 @@
       },
       "patch": {
         "summary": "Update Agent",
-        "description": "Update an existing agent. Only provided fields will be updated. If prompt_content is provided, creates a new version of the agent's internal prompt. If call_analysis_prompt.custom_prompt is provided, a new version of the analysis prompt is created before the agent is updated.",
+        "description": "Update an existing agent. Only provided fields will be updated. If prompt_content is provided, creates a new version of the agent's own prompt. If call_analysis_prompt.custom_prompt is provided, a new version of the analysis prompt is created before the agent is updated.",
         "operationId": "updateAgent",
         "tags": ["Agents"],
         "parameters": [
@@ -3725,7 +3719,7 @@
       },
       "delete": {
         "summary": "Delete Agent",
-        "description": "Permanently delete an agent and its associated internal prompt.",
+        "description": "Permanently delete an agent and its own prompt.",
         "operationId": "deleteAgent",
         "tags": ["Agents"],
         "parameters": [
@@ -4029,11 +4023,8 @@
                               "DEEPGRAM",
                               "ELEVENLABS",
                               "SARVAM",
-                              "FISHAUDIO",
                               "GOOGLE",
-                              "GROK",
-                              "HUME",
-                              "OPENAI"
+                              "GROK"
                             ]
                           },
                           "language": {
@@ -4248,20 +4239,9 @@
       "post": {
         "operationId": "websocketSession",
         "summary": "Create a WebSocket voice session",
-        "description": "Get a short-lived connection for a device that speaks the Pipecat WebSocket protocol.",
+        "description": "Connect your own device or app to a voice agent.",
         "tags": [
           "Voice sessions"
-        ],
-        "parameters": [
-          {
-            "name": "DPoP",
-            "in": "header",
-            "required": false,
-            "description": "Fresh proof required for a key-bound board.",
-            "schema": {
-              "type": "string"
-            }
-          }
         ],
         "security": [
           {
@@ -4269,9 +4249,6 @@
           },
           {
             "OAuthAccessToken": []
-          },
-          {
-            "BoardToken": []
           }
         ],
         "requestBody": {

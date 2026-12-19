@@ -1,0 +1,40 @@
+---
+title: "Tools"
+description: "Let your agent look things up and get things done during a call."
+---
+
+## Built-in tools
+
+Turn these on in your agent's **Tools** tab.
+
+| Tool | What the agent can do |
+| --- | --- |
+| **End call** | Hang up when the conversation is over |
+| **Transfer call to another number** | Pass the caller to a person |
+| **Set language** | Switch to the caller's language |
+| **Schedule follow-up call** | Call back later |
+
+## Connect your own system
+
+An **API tool** lets the agent call a web address of yours, for example to check an order.
+
+1. Open **Tools** in Studio and add an **API tool**.
+2. Fill in **Tool name** and **When to use it**. The agent reads this to decide, so be clear: "Use when the caller asks where their order is."
+3. Set the **Method and URL**, and add a header if your system needs a key.
+4. Add the details the agent should send, such as the order number.
+5. Choose **Test**, then save.
+6. Add it in your agent's **Tools** tab and publish.
+
+## Connect an MCP server
+
+If a service has an MCP server, the agent can use everything in it.
+
+1. In **Tools**, add an **MCP server** and enter its **URL**.
+2. Under **Sign-in**, choose **None**, **Headers** or **OAuth**. With OAuth you sign in from your browser.
+3. Check that it says **Connected**, then add it to your agent.
+
+If it later says **Needs sign-in**, the agent skips it until you sign in again.
+
+## Actions in your own app
+
+If your website or device can do something itself, such as open a page, add it as a client tool. Your app runs the action when the agent asks. See [Create agent](/api-reference/public/agent-create).

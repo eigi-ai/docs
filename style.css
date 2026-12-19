@@ -1,0 +1,85 @@
+/* Eigi docs: the same paper, ink, green and type as eigi.ai. */
+:root {
+  --eigi-paper: #faf7ef;
+  --eigi-cream: #f3efe4;
+  --eigi-line: #e3ddcd;
+  --eigi-ink: #14211a;
+  --eigi-ink-2: #2d3a32;
+  --eigi-mute: #5e6a61;
+}
+
+html.dark {
+  --eigi-paper: #111a15;
+  --eigi-cream: #18231d;
+  --eigi-line: #2a372f;
+  --eigi-ink: #f3efe4;
+  --eigi-ink-2: #cfd6cd;
+  --eigi-mute: #9aa79c;
+}
+
+/* Newsreader is loaded at weight 400. Ask for that weight so browsers do not fake a bold. */
+#page-title,
+#content-area h1,
+#content-area h2,
+#content-area h3,
+#content-area h4,
+[data-layout-item="content"] h2,
+[data-layout-item="content"] h3 {
+  font-weight: 400 !important;
+  font-synthesis: none;
+  color: var(--eigi-ink);
+  letter-spacing: -0.01em;
+}
+
+#page-title {
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+[data-layout-item="toc"] *,
+[data-layout-item="sidebar"] h5,
+[data-layout-item="sidebar"] h3 {
+  font-family: "Geist", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Corners and buttons follow the website: 4px, green only for the main action. */
+#search-bar-entry,
+#page-context-menu > *,
+#topbar-cta-button a > span.absolute,
+[data-layout-item="sidebar"] a {
+  border-radius: 4px;
+}
+
+#topbar-cta-button a > span.absolute {
+  background-color: #1c6b38;
+}
+
+#topbar-cta-button a:hover > span.absolute {
+  background-color: #15522b;
+  opacity: 1;
+}
+
+.card {
+  border-radius: 6px !important;
+  border-color: var(--eigi-line) !important;
+  background-color: transparent !important;
+}
+
+.card:hover {
+  border-color: #1c6b38 !important;
+}
+
+html.dark .card:hover {
+  border-color: #8cc9a0 !important;
+}
+
+.code-block,
+.callout {
+  border-radius: 6px !important;
+}
+
+/* The API page's blue "Try it" button. */
+.tryit-button[class*="3064E3"] {
+  background-color: #1c6b38 !important;
+  border-radius: 4px;
+}

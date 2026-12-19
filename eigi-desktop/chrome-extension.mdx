@@ -3,13 +3,13 @@ title: "Use Eigi in your Chrome"
 description: "Add the Eigi extension so Eigi can work in the Chrome you already use, on websites you allow."
 ---
 
-The Eigi extension lets Eigi open pages, read them and fill them in, in your own Chrome, where you are already signed in. Eigi asks before it uses each new website, works in a tab group of its own, and you can take control or stop it at any time.
+With the extension, Eigi can open, read and fill in pages in your own Chrome, where you are already signed in. Eigi asks before it uses each new website. You can take control or stop it at any time.
 
-You need Google Chrome 125 or later on a computer, and Eigi Desktop signed in to your Eigi account. Incognito windows are not supported.
+You need Chrome 125 or later on a computer, and Eigi Desktop signed in to your account. Incognito windows do not work.
 
 ## Add the extension
 
-1. Open [Eigi in the Chrome Web Store](https://chromewebstore.google.com/detail/eigi/fkddjdeohepbcdhapflholpobpbnohfg) and choose **Add to Chrome**. You can also get there from Eigi Desktop: open **Settings → Browser and extension** and, under **Your Chrome**, choose **Open the Chrome Web Store**.
+1. Open [Eigi in the Chrome Web Store](https://chromewebstore.google.com/detail/eigi/fkddjdeohepbcdhapflholpobpbnohfg) and choose **Add to Chrome**.
 2. Pin the extension so its icon stays in the toolbar: open Chrome's extensions menu and pin **Eigi**.
 3. Click the Eigi icon to open the side panel and choose **Sign in**. In the window that opens, choose **Connect**. Use the same account as Eigi Desktop.
 
@@ -18,9 +18,9 @@ You need Google Chrome 125 or later on a computer, and Eigi Desktop signed in to
 Signing in alone doesn't let Eigi use your Chrome. You turn that on in the app.
 
 1. In Eigi Desktop, open **Settings → Browser and extension**.
-2. Under **Your Chrome**, turn on **Let Eigi use my Chrome**. The line under the switch changes to "On. When a chat asks to use your Chrome, Eigi works in its own tab group and asks before each new website."
+2. Under **Your Chrome**, turn on **Let Eigi use my Chrome**.
 
-Keep Eigi Desktop open while you want it to use Chrome. The extension talks to the app on this computer, so both must be signed in to the same account.
+Keep Eigi Desktop open while Eigi uses Chrome. Both must be signed in to the same account.
 
 ## Ask Eigi to use a website
 
@@ -28,7 +28,7 @@ In a Desktop chat, say what you want done in your Chrome:
 
 > Open python.org in my Chrome and tell me the newest Python release.
 
-Eigi opens the page in a tab group named after the chat. The group shows ⌛ while Eigi is working.
+Eigi opens the page in a tab group named after the chat. The group shows ⌛ while Eigi works.
 
 ### Allow a website
 
@@ -38,11 +38,7 @@ The first time Eigi wants to use a website, it asks **Let Eigi use python.org in
 - **Yes, always allow this website**
 - **No, don’t allow it**
 
-The question appears where you sent the message. A message sent from Eigi Desktop is asked in that chat, and the Chrome side panel only says "Waiting for your answer in the Eigi app." A message sent from the side panel is asked in the side panel, and the Eigi icon shows how many websites are waiting.
-
-A question waits for five minutes. After that it ends, the chat shows **Question expired**, and you ask Eigi again when you are ready.
-
-Each website is asked about once: `www.python.org` and `python.org` count as the same site, while other subdomains are asked about separately. Local and IP addresses are never allowed.
+Answer where you sent the message: in the Desktop chat, or in the Chrome side panel. A question waits for five minutes. After that, ask Eigi again.
 
 ### See or remove allowed websites
 
@@ -79,6 +75,5 @@ Turn on **This tab** to hand Eigi the page you are looking at. When you send you
 | A number on the Eigi icon | A website question is waiting in the side panel. Open it and answer. |
 | **Question expired** in the chat | The question waited more than five minutes. Ask Eigi again and answer when it asks. |
 | Nothing happens in an Incognito window | Incognito isn't supported. Use a normal window. |
-| Eigi uses a different Chrome profile | Each Chrome profile signs in on its own. When several are connected, Eigi uses the one that connected most recently. |
 
 To learn what the extension can see and send, read the [Eigi Browser Extension section of the privacy policy](https://eigi.ai/privacy-policy).

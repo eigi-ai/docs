@@ -1,68 +1,22 @@
 ---
-title: "Connectors & Tools"
-description: "Plug your apps and services into Eigi so it can act on your behalf"
-icon: "plug"
+title: "Connectors"
+description: "Let Eigi use the services you already have."
 ---
 
-## Overview
+## Connect a service
 
-Connectors give Eigi hands in your other apps. Connect Gmail, Notion, GitHub, your calendar, your CRM — and from then on, "check my calendar and reschedule tomorrow's call" is something Eigi can actually do, not just talk about.
+1. Open **Connectors** and choose the **Discover** tab.
+2. Choose a service, such as Notion, Linear or GitHub, and sign in when asked.
+3. Test it: "List my three newest Linear issues."
 
----
+Your connected services are under **Yours**. Disconnect one there at any time.
 
-## Adding Connectors
+## Add one that is not listed
 
-<Steps>
-  <Step title="Browse the catalog">
-    The **Connectors** section has a catalog of ready-to-use integrations.
-    Search for the app you want.
-  </Step>
-  <Step title="Connect and authorize">
-    Most connectors use a standard sign-in: you approve access in the app's own
-    login screen (for example, Google's consent page). Eigi never sees your
-    password.
-  </Step>
-  <Step title="Use it in plain language">
-    Once connected, just ask. Eigi discovers the connector's abilities and uses
-    them when a task calls for it.
-  </Step>
-</Steps>
+If a service has an MCP server, choose **Add** and enter its name, address and sign-in method.
 
-<Tip>
-  You can also add a custom connector by URL if you use a service that isn't in
-  the catalog — Eigi supports the open MCP standard, so any compatible service
-  works.
-</Tip>
+## Call a single web address
 
----
+**HTTP tools** let Eigi call one address, such as a price lookup in your own system. Say what it does so Eigi knows when to use it.
 
-## HTTP Tools
-
-For simple cases, you don't need a full connector. **HTTP tools** let you teach Eigi a single API call — give it a URL, describe what it does, and Eigi can call it whenever the task needs it. Secrets like API keys are stored securely and referenced, never pasted into prompts.
-
----
-
-## Managing Connections
-
-<CardGroup cols={2}>
-  <Card title="Status at a glance" icon="signal">
-    Each connector card shows whether it's connected and healthy.
-  </Card>
-  <Card title="Configure per connector" icon="sliders">
-    Open a connector to see what it offers, adjust its settings, or reconnect
-    it.
-  </Card>
-  <Card title="Disconnect anytime" icon="link-slash">
-    Removing a connector immediately takes those abilities away from Eigi.
-  </Card>
-  <Card title="Approvals still apply" icon="shield-check">
-    Sensitive actions through connectors follow the same approval rules as
-    everything else — you decide how much Eigi does unattended.
-  </Card>
-</CardGroup>
-
----
-
-## Looking for Plugins?
-
-Connectors give Eigi **access** to your apps. If you want to give Eigi new **know-how** — packaged skills and workflows — that's [Plugins](/eigi-computer/plugins). They work best together.
+If it needs a key, save the key in **Settings → Computer → Environment**, then write its name as `${MY_KEY}` in the tool. The key itself stays out of your chats.

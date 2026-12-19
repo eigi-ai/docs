@@ -1,43 +1,36 @@
-# Mintlify Starter Kit
+# Eigi docs
 
-Use the starter kit to get your docs deployed and ready to customize.
+The source for [docs.eigi.ai](https://docs.eigi.ai).
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+## Preview your changes
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
-
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
-
-## Development
-
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
-
-```
-npm i -g mint
+```bash
+npx mint dev
 ```
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
+Then open `http://localhost:3000`. Before you open a pull request, check the links:
 
+```bash
+npx mint broken-links
 ```
-mint dev
-```
 
-View your local preview at `http://localhost:3000`.
+## Where things are
 
-## Publishing changes
+| Folder | What is in it |
+| --- | --- |
+| `start` | Accounts, credits and common words |
+| `eigi-desktop` | The desktop app |
+| `cli` | Eigi in the terminal |
+| `voice-agents`, `mcp`, `plugins` | Voice agents |
+| `eigi-computer` | Eigi in the cloud |
+| `eigi-gadgets` | Boards |
+| `api-reference`, `eigi-agent` | APIs |
 
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
+Menus, colours and redirects are in `docs.json`. If you move a page, add a redirect for its old address.
 
-## Need help?
+## How we write
 
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+- Say what to do first. Keep sentences short.
+- Use the exact words people see on the screen.
+- Write only about what people can use today.
+- This repository is public. Leave out anything internal.

@@ -1,0 +1,29 @@
+---
+title: "Models and languages"
+description: "Choose what your agent thinks with, speaks with and listens with."
+---
+
+A voice agent uses three parts. Set each one on the **Agent** tab.
+
+| Part | What it does | You can choose from |
+| --- | --- | --- |
+| **LLM** | Thinks and decides what to say | OpenAI, Anthropic, Google, Grok, OpenRouter or [your own model](/voice-agents/custom-model) |
+| **Voice** | Speaks | Cartesia, ElevenLabs, Sarvam, Google, Deepgram or Grok |
+| **Speech to text** | Listens | Deepgram, OpenAI, Whisper or Grok |
+
+New models arrive often, so the picker in Studio always has the current list. From code, use [List providers](/api-reference/public/providers-list).
+
+## Speech to speech
+
+Some models listen and speak directly, with no separate voice or speech to text. Turn on **Speech-to-Speech** in the model settings to use one from OpenAI, Google or Grok.
+
+## Which should I pick?
+
+Start with the ones your template chose. Then change one thing at a time:
+
+- **Replies feel slow:** try a smaller, faster model.
+- **It gets hard questions wrong:** try a larger model.
+- **Callers speak an Indian language:** try a Sarvam voice. It covers English and ten Indian languages.
+- **It mishears names or numbers:** try another speech to text model.
+
+The languages you can use depend on the voice and the speech to text model. Studio shows only the ones that work.

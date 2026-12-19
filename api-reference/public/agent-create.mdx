@@ -12,7 +12,7 @@ Create a new AI agent with full configuration including speech-to-text (STT), sp
 
 You can configure the agent's prompt in two ways:
 
-1. **Inline prompt** (`prompt_content`) — Provide the prompt text directly. An internal prompt is auto-created for the agent.
+1. **Inline prompt** (`prompt_content`) — Provide the prompt text directly. The agent gets its own prompt.
 2. **Prompt reference** (`prompt`) — Reference an existing prompt by name and optionally version.
 
 ### Call Analysis Configuration
@@ -64,7 +64,7 @@ Send a platform API key in `X-API-Key` or an OAuth access token in the Bearer he
       STT provider: `DEEPGRAM`, `OPENAI`, `WHISPER`, or `GROK`.
     </ParamField>
     <ParamField body="model_name" type="string" required>
-      Model name (e.g., `nova-2`).
+      Model name (e.g., `nova-3`).
     </ParamField>
     <ParamField body="language" type="string" required>
       Language code (e.g., `en`, `hi`).
@@ -83,7 +83,7 @@ Send a platform API key in `X-API-Key` or an OAuth access token in the Bearer he
       LLM provider: `OPENAI`, `OPENAI_RESPONSES`, `ANTHROPIC`, `GOOGLE`, `GROK`, `OPENROUTER`, or `CUSTOM_LLM`.
     </ParamField>
     <ParamField body="model_name" type="string" required>
-      Model name (e.g., `gpt-4o`).
+      Model name (e.g., `gpt-5.4-mini`).
     </ParamField>
     <ParamField body="params" type="object">
       For standard LLM providers, only `temperature` (0.0-2.0) is allowed. For `CUSTOM_LLM`, provide `base_url`, `api_key`, and optionally `API_TYPE` (`CHAT_COMPLETION` or `RESPONSES`) and `temperature`. If `API_TYPE` is omitted, it defaults to `CHAT_COMPLETION`.
@@ -96,10 +96,10 @@ Send a platform API key in `X-API-Key` or an OAuth access token in the Bearer he
 
   <Expandable title="properties">
     <ParamField body="provider_name" type="string" required>
-      TTS provider: `CARTESIA`, `DEEPGRAM`, `ELEVENLABS`, `SARVAM`, `GOOGLE`, `HUME`, or `GROK`.
+      TTS provider: `CARTESIA`, `DEEPGRAM`, `ELEVENLABS`, `SARVAM`, `GOOGLE`, or `GROK`.
     </ParamField>
     <ParamField body="model_name" type="string" required>
-      Model name (e.g., `sonic-2`).
+      Model name (e.g., `sonic-3.6`).
     </ParamField>
     <ParamField body="language" type="string" required>
       Language code.
@@ -155,7 +155,7 @@ Send a platform API key in `X-API-Key` or an OAuth access token in the Bearer he
 </ParamField>
 
 <ParamField body="prompt_content" type="string">
-  Inline prompt content. Auto-creates an internal prompt for the agent.
+  Inline prompt content. Creates a prompt that belongs to this agent.
 </ParamField>
 
 <ParamField body="prompt" type="object">

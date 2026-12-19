@@ -1,0 +1,49 @@
+---
+title: "Use your own model"
+description: "Connect a model or agent you run, and let Eigi handle the calls and the voice."
+---
+
+Your server does the thinking. Eigi handles the phone call, the listening and the speaking.
+
+## What your server needs
+
+- A public address that starts with `https://`.
+- The OpenAI format: either Chat Completions or Responses.
+- Streaming replies, so callers do not wait in silence.
+- A key, so nobody else can use it.
+
+## Connect it
+
+1. Open your agent in Studio. On the **Agent** tab, open **LLM** and choose **Custom LLM**.
+2. Fill in the form:
+
+   | Field | Example |
+   | --- | --- |
+   | **Custom Model ID** | `my-support-model` |
+   | **API Type** | Chat Completion or Responses |
+   | **Base URL** | `https://models.example.com/v1` |
+   | **API Key** | The key your server checks |
+
+3. Publish, then choose **Test AI agent**.
+
+End the **Base URL** at `/v1`. Eigi adds the rest.
+
+## Check your server first
+
+```bash
+curl https://models.example.com/v1/chat/completions \
+  -H "Authorization: Bearer $MODEL_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"my-support-model","messages":[{"role":"user","content":"Say hello"}],"stream":true}'
+```
+
+You should see the reply arrive in pieces.
+
+## If it does not work
+
+| Problem | Check |
+| --- | --- |
+| The agent says nothing | The address works from outside your network, not only on your computer. |
+| "Not found" | The **Base URL** ends at `/v1`, with nothing after it. |
+| "Unauthorized" | The key in Studio matches the one on your server. |
+| Long silences | Your server streams its reply and answers quickly. |

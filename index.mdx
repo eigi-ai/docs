@@ -1,33 +1,51 @@
 ---
-title: "Eigi documentation"
-description: "Get started with your personal Eigi, connect a Gadget, or build with voice agents."
+title: "Eigi docs"
+description: "Eigi is an AI teammate. Use it on your computer, in your terminal, in the cloud, or on the phone."
 ---
 
-## What would you like to do?
+## Install Eigi
+
+<Tabs>
+  <Tab title="Desktop app">
+    Download Eigi for Mac, Windows or Ubuntu from [eigi.ai/download](https://eigi.ai/download/), open it and sign in. [See the steps](/eigi-desktop/getting-started).
+  </Tab>
+  <Tab title="Terminal: Mac and Linux">
+    ```bash
+    curl -fsSL https://downloads.eigi.ai/cli/install.sh | sh
+    ```
+
+    Then run `eigi`. [See the steps](/cli/install).
+  </Tab>
+  <Tab title="Terminal: Windows">
+    ```powershell
+    powershell -ExecutionPolicy Bypass -c "irm https://downloads.eigi.ai/cli/install.ps1 | iex"
+    ```
+
+    Open a new terminal and run `eigi`. [See the steps](/cli/install).
+  </Tab>
+</Tabs>
+
+## Pick a place to start
 
 <CardGroup cols={2}>
-  <Card title="Use Eigi on my computer" icon="desktop" href="/eigi-desktop/getting-started">
-    Install Desktop, sign in, and ask Eigi to create a file in a local folder.
+  <Card title="Eigi Desktop" href="/eigi-desktop/getting-started">
+    Work with your files, apps and code on your own computer.
   </Card>
-  <Card title="Run Eigi in the cloud" icon="cloud" href="/eigi-computer/getting-started">
-    Set up an Eigi Computer that can keep working when your laptop is closed.
+  <Card title="Eigi CLI" href="/cli/install">
+    The same Eigi, in your terminal and your scripts.
   </Card>
-  <Card title="Connect a Buddy" icon="users" href="/eigi-desktop/buddies">
-    Give a teammate a job, choose its tools, and route a conversation to it.
+  <Card title="Voice Agents" href="/voice-agents/quickstart">
+    Build an agent that answers and makes phone calls, or talks on your website.
   </Card>
-  <Card title="Set up an Eigi Gadget" icon="microchip" href="/eigi-gadgets/getting-started">
-    Connect a Raspberry Pi to Studio and test the agent on the board.
+  <Card title="Eigi Computer" href="/eigi-computer/introduction">
+    Eigi in the cloud. It keeps working when your laptop is closed.
   </Card>
-  <Card title="Build a voice agent" icon="phone" href="/quickstart">
-    Create a Studio agent for conversations, calls, or a web widget.
+  <Card title="Eigi Gadgets" href="/eigi-gadgets/getting-started">
+    Talk to Eigi on a small board in your room.
   </Card>
-  <Card title="Use the API" icon="code" href="/api-reference/introduction">
-    Find your agent, choose a credential, and send a first request.
+  <Card title="API reference" href="/api-reference/introduction">
+    Call Eigi from your own software.
   </Card>
 </CardGroup>
 
-## Work from a terminal
-
-Use `eigi-agent` to chat with your personal agent, resume a session, or run a task in a project folder. The platform CLI manages hosted voice agents, prompts, and calls. [Personal agent CLI](/eigi-agent/terminal) · [Platform CLI](/cli/introduction) · [MCP server](/mcp/introduction) · [Claude Code plugin](/plugins/introduction).
-
-Need help with your account or installation? [Contact Eigi support](mailto:buddy@eigi.ai).
+Need a hand? Write to [buddy@eigi.ai](mailto:buddy@eigi.ai).

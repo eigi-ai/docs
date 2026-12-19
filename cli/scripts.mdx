@@ -1,0 +1,52 @@
+---
+title: "Run Eigi from a script"
+description: "Give Eigi one task, get the answer, and carry on."
+---
+
+## Start Eigi
+
+`eigi exec` needs Eigi to be running. Open the desktop app, or start it without a window:
+
+```bash
+eigi runtime start
+```
+
+It stops by itself after ten quiet minutes. Add `--keep` to leave it running, and use `eigi runtime stop` when you are done.
+
+## Run one task
+
+```bash
+eigi exec --cwd . --permissions plan "Read this project and suggest three improvements."
+```
+
+Eigi prints the answer and exits.
+
+| Option | What it does |
+| --- | --- |
+| `--cwd <folder>` | The folder to work in |
+| `--permissions plan` | Look only, change nothing |
+| `--permissions ask` | Stop and ask before changes |
+| `--permissions granted` | Do routine work in your folders |
+| `--file <path>` | Read the task from a file |
+| `--attach <path>` | Add a file to the task |
+| `--json` | Print each step as a line of JSON |
+| `--detach` | Start the task and return at once |
+
+You can also pipe text in:
+
+```bash
+git diff | eigi exec "Write a commit message for this change."
+```
+
+## Check the result
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | Done |
+| `1` | The task failed |
+| `2` | The command was typed wrong |
+| `3` | The model's sign-in or key was refused |
+| `4` | Eigi needs a person to answer something |
+| `130` | You stopped it |
+
+For tasks you started with `--detach`, use `eigi list` to see them, `eigi watch` to follow one, and `eigi approve` or `eigi answer` when one needs you.

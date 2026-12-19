@@ -1,47 +1,64 @@
 ---
-title: "Call your Eigi Agent from an app"
-description: "Connect an OpenAI-compatible client to Eigi Desktop or to your hosted Eigi Computer."
+title: "Use Eigi from your own app"
+description: "Connect any app that works with the OpenAI API to your Eigi."
 ---
 
-Use the Developer API when you want an application to talk to the personal agent that runs on your computer. To call a voice agent by its Studio agent ID, use the [platform API](/api-reference/introduction).
+The Developer API lets your own app talk to your Eigi. To call a voice agent instead, use the [API reference](/api-reference/introduction).
 
-## Choose where the request runs
+## Turn it on
 
-| | On your desktop | On Eigi Computer |
-| --- | --- | --- |
-| Turn it on | In Desktop, open **Settings → Developer API**, enable it, then select **Create key**. | Start your cloud computer. In Studio, open **Settings → Developer API** on that computer and enable the API. |
-| Base URL | Copy the address shown in Desktop. It includes the local port and `/v1`. Only apps on this machine can reach it. | Copy **Your endpoint** in Studio. The production base URL is `https://api.eigi.ai/v1/eigi-agent/openai`. |
-| Credential | Copy the generated `eigi-sk-…` key when it appears. Replacing it requires updating your clients. | Use a platform API key from the owning account. [Manage API keys in Studio](https://studio.eigi.ai/api-keys). |
-| Availability | The local engine must be running. Recheck the displayed address after a restart if the usual port was busy. | The hosted computer must be running and reachable. |
+<Tabs>
+  <Tab title="Eigi Desktop">
+    1. Open **Settings → Developer API** and turn it on.
+    2. Choose **Create key** and copy the key. It starts with `eigi-sk-`.
+    3. Copy the address shown there. It ends in `/v1`.
 
-Set `EIGI_AGENT_BASE_URL` to the whole base URL from the table and `EIGI_AGENT_KEY` to the matching key in your environment. Both surfaces accept it in the Bearer header. First check the connection without starting a chat.
+    Only apps on the same computer can use this address, and Eigi must be running.
+  </Tab>
+  <Tab title="Eigi Computer">
+    1. In Studio, open **Settings → Developer API** for your computer and turn it on.
+    2. Copy **Your endpoint**. It is `https://api.eigi.ai/v1/eigi-agent/openai`.
+    3. Use an [API key](/start/account#api-keys) from the same account.
+
+    Your Eigi Computer must be on.
+  </Tab>
+</Tabs>
+
+## Try it
+
+Save the address and the key, then check the connection:
 
 ```bash
-curl --fail-with-body "$EIGI_AGENT_BASE_URL/models" \
-  -H "Authorization: Bearer $EIGI_AGENT_KEY"
+export EIGI_URL="the address you copied"
+export EIGI_KEY="your key"
 ```
 
-Look for `eigi-agent` in `data[].id`. Then send a first turn.
+```bash
+curl "$EIGI_URL/models" -H "Authorization: Bearer $EIGI_KEY"
+```
+
+You should see `eigi-agent` in the answer. Now send a message:
 
 ```bash
-curl --fail-with-body "$EIGI_AGENT_BASE_URL/responses" \
-  -H "Authorization: Bearer $EIGI_AGENT_KEY" \
-  -H 'Content-Type: application/json' \
+curl "$EIGI_URL/responses" \
+  -H "Authorization: Bearer $EIGI_KEY" \
+  -H "Content-Type: application/json" \
   -d '{"model":"eigi-agent","input":"Suggest three names for a project about local birds."}'
 ```
 
-Read `output_text` and keep the response `id`. To continue, send the next input and that ID as `previous_response_id`. Stored response IDs are held in the running engine’s memory. Restarting it or evicting an older response can make an ID unavailable.
+The reply is in `output_text`.
 
-## Use an existing OpenAI client
+## With an OpenAI library
 
 ```python
 import os
 from openai import OpenAI
 
 client = OpenAI(
-    base_url=os.environ["EIGI_AGENT_BASE_URL"],
-    api_key=os.environ["EIGI_AGENT_KEY"],
+    base_url=os.environ["EIGI_URL"],
+    api_key=os.environ["EIGI_KEY"],
 )
+
 reply = client.chat.completions.create(
     model="eigi-agent",
     messages=[{"role": "user", "content": "Give me a one-line project description."}],
@@ -49,14 +66,29 @@ reply = client.chat.completions.create(
 print(reply.choices[0].message.content)
 ```
 
-Chat Completions normally expects the client to send its message history. For a continuing chat, send a stable `X-Eigi-Session-Id` per conversation and supply only the new turn. Use separate IDs for different users and conversations. Both generation endpoints support `stream: true` for server-sent events. The agent processes text and uses its own configured tools and model settings.
+Add `stream=True` to get the reply as it is written.
 
-| Operation relative to your base URL | Result |
+## Keep a conversation going
+
+- **Responses:** send the last reply's `id` as `previous_response_id`.
+- **Chat Completions:** send the same `X-Eigi-Session-Id` header each time, with only the new message. Use a different ID for each person and each conversation.
+
+## What you can call
+
+| Request | What it does |
 | --- | --- |
-| `GET /models` | Model IDs this agent advertises |
-| `POST /chat/completions` | Assistant reply in `choices[0].message.content`, or streamed chunks |
-| `POST /responses` | Response ID, output, and usage, or a stream ending in `response.completed` |
-| `GET /responses/{response_id}` | A stored response |
-| `DELETE /responses/{response_id}` | Acknowledgment that the stored response was removed |
+| `GET /models` | List the models |
+| `POST /chat/completions` | Send a message, Chat Completions style |
+| `POST /responses` | Send a message, Responses style |
+| `GET /responses/{response_id}` | Get a recent reply again |
+| `DELETE /responses/{response_id}` | Delete a saved reply |
 
-If the request fails, first check that your URL and credential come from the same column above. A connection refusal on Desktop usually means the engine is stopped or the address has changed. For a hosted request, confirm the computer is running, the API is enabled, and the API key belongs to its owner. A missing response ID can be recovered by starting a new request with the context your app saved.
+Eigi keeps only recent replies, and forgets them when it restarts. Save anything you need.
+
+## If it does not work
+
+| Problem | Check |
+| --- | --- |
+| Connection refused | Eigi is open, and the address still matches the one in Settings. |
+| Unauthorized | The key and the address come from the same place, Desktop or Eigi Computer. |
+| Response not found | It has expired. Send a new message with the details it needs. |
