@@ -1,0 +1,58 @@
+---
+title: "What stays on your computer"
+description: "Where your chats and files are kept, and what is sent out to do the work."
+---
+
+This page is about Eigi Desktop and the CLI. The [privacy policy](https://eigi.ai/privacy-policy) has the full legal text.
+
+## Kept on your computer
+
+- Your chats
+- What Eigi remembers, and its project notes
+- Your files, and the files Eigi makes
+- Your keys and sign-ins for AI companies. These are encrypted, and the key that opens them is kept in your system's own password store.
+
+## Sent out to do the work
+
+An AI model does not run on your laptop. To answer, Eigi has to send it something.
+
+| What | Where it goes | When |
+| --- | --- | --- |
+| Your message, the chat so far, and the parts of files Eigi read for the task | The AI company whose model you use | Each time Eigi works |
+| The same, through Eigi | Eigi, and then the AI company | When you pay with Eigi credits |
+| Text from your chats and memories | Eigi, to find older chats by meaning and to tidy up memories | While memory is on |
+| What you search for, and what you dictate or turn into a picture | Eigi or the service that does that job | When you use those features |
+| What a task needs | The app you connected, such as Gmail or Notion | When Eigi uses that connector |
+| Messages | WhatsApp, Slack or the app you chose | When you use Eigi from a chat app |
+| Your computer's name, its system version and your Eigi version | Eigi, for the list of your devices | Every few hours while Eigi is open |
+
+With your own key or your Claude or ChatGPT plan, the model's messages go to that company and not through Eigi. The line about memory above still applies until you turn memory off.
+
+## Send less
+
+- **Turn off memory.** Open **Settings → Memory** and turn off both **Use remembered information** and **Automatic memory updates**. Eigi then stops learning from your chats and stops sending their text to be searched.
+- **Use your own model.** Add a server you run under **Settings → Models and providers → Custom endpoints**.
+- **Keep secrets out of chats.** Save keys in **Settings → Keys and secrets**.
+- **Point Eigi at one folder.** It works with what is in the project you open.
+
+## Which files it can open
+
+Eigi works in the chat's folder. What happens outside it depends on your computer.
+
+| | Reading other folders | Changing files there |
+| --- | --- | --- |
+| **Mac** | It can, when your task needs it | Asks first |
+| **Ubuntu** | Asks first | Asks first |
+| **Windows** | Its file tools ask first | Its file tools ask first |
+
+**On Windows**, a command that Eigi runs can reach whatever your own account can reach. If that matters to you, use **Ask first**, so that you see the commands that could change something before they run.
+
+## Delete things
+
+- **A memory:** in **Settings → Memory**, choose **Forget this memory**.
+- **A project's chats and notes:** choose **Delete project…** in the project's menu. Your files stay.
+- **Old chats:** **Settings → Storage → Keep chats** sets how long they stay. Pinned chats and Buddy chats are kept.
+
+## In the cloud
+
+[Eigi Computer](/learn/eigi-computer), voice agents and Studio run in the cloud, so their chats, calls and files are kept there.

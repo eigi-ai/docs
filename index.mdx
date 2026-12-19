@@ -1,51 +1,75 @@
 ---
 title: "Eigi docs"
-description: "Eigi is an AI teammate. Use it on your computer, in your terminal, in the cloud, or on the phone."
+description: "Learn what Eigi is, set it up, and get real work done with it."
+mode: "custom"
 ---
 
-## Install Eigi
+<div className="home">
 
-<Tabs>
-  <Tab title="Desktop app">
-    Download Eigi for Mac, Windows or Ubuntu from [eigi.ai/download](https://eigi.ai/download/), open it and sign in. [See the steps](/eigi-desktop/getting-started).
-  </Tab>
-  <Tab title="Terminal: Mac and Linux">
-    ```bash
-    curl -fsSL https://downloads.eigi.ai/cli/install.sh | sh
-    ```
+<div className="home-hero">
+<div>
+<h1>Learn Eigi</h1>
+<p className="home-sub">Eigi is an AI teammate that does the work, not just the talking. Use it on your computer, in your terminal, in the cloud or on the phone.</p>
+<div className="home-cta"><a className="home-btn" href="/eigi-desktop/getting-started">Get Eigi Desktop</a><a className="home-link" href="/learn/what-is-eigi">What is Eigi?</a></div>
+</div>
+<div className="home-code">
 
-    Then run `eigi`. [See the steps](/cli/install).
-  </Tab>
-  <Tab title="Terminal: Windows">
-    ```powershell
-    powershell -ExecutionPolicy Bypass -c "irm https://downloads.eigi.ai/cli/install.ps1 | iex"
-    ```
+<CodeGroup>
 
-    Open a new terminal and run `eigi`. [See the steps](/cli/install).
-  </Tab>
-</Tabs>
+```bash Mac and Linux
+curl -fsSL https://downloads.eigi.ai/cli/install.sh | sh
+```
 
-## Pick a place to start
+```powershell Windows
+irm https://downloads.eigi.ai/cli/install.ps1 | iex
+```
 
-<CardGroup cols={2}>
-  <Card title="Eigi Desktop" href="/eigi-desktop/getting-started">
-    Work with your files, apps and code on your own computer.
-  </Card>
-  <Card title="Eigi CLI" href="/cli/install">
-    The same Eigi, in your terminal and your scripts.
-  </Card>
-  <Card title="Voice Agents" href="/voice-agents/quickstart">
-    Build an agent that answers and makes phone calls, or talks on your website.
-  </Card>
-  <Card title="Eigi Computer" href="/eigi-computer/introduction">
-    Eigi in the cloud. It keeps working when your laptop is closed.
-  </Card>
-  <Card title="Eigi Gadgets" href="/eigi-gadgets/getting-started">
-    Talk to Eigi on a small board in your room.
-  </Card>
-  <Card title="API reference" href="/api-reference/introduction">
-    Call Eigi from your own software.
-  </Card>
-</CardGroup>
+</CodeGroup>
 
-Need a hand? Write to [buddy@eigi.ai](mailto:buddy@eigi.ai).
+<p className="home-note">This puts Eigi in your terminal. <a href="/cli/install">More about the CLI</a></p>
+</div>
+</div>
+
+<h2>Get to know Eigi</h2>
+
+<div className="home-tiles">
+<a className="home-tile" href="/learn/eigi-desktop"><span className="home-art pic"><span className="art-win"><span className="art-side"></span><span className="art-main"><span className="art-me"></span><span className="art-l"></span><span className="art-l art-s"></span></span></span></span><b>What is Eigi Desktop?</b><span>An app that works with the files and apps on your computer.</span></a>
+<a className="home-tile" href="/learn/buddies"><span className="home-art pic"><span className="art-buds"><span className="pic-av pic-violet">RE</span><span className="pic-av pic-blue">PO</span><span className="pic-av pic-rust">OL</span></span></span><b>What is a Buddy?</b><span>A teammate you create, with its own job and memory.</span></a>
+<a className="home-tile" href="/learn/voice-agents"><span className="home-art pic"><span className="art-wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></span><b>What is a voice agent?</b><span>An AI that answers and makes phone calls for you.</span></a>
+<a className="home-tile" href="/learn/eigi-cli"><span className="home-art pic"><span className="art-term pic-cmd">eigi</span></span><b>What is the Eigi CLI?</b><span>The same Eigi, in your terminal and your scripts.</span></a>
+<a className="home-tile" href="/learn/eigi-computer"><span className="home-art pic"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.500 1.500A3.500 3.500 0 0 1 17 18z"/></svg></span><b>What is Eigi Computer?</b><span>Eigi in the cloud. It works while your laptop is closed.</span></a>
+<a className="home-tile" href="/learn/gadgets"><span className="home-art pic"><svg viewBox="0 0 24 24"><path d="M3 9h12v10H3zM5 9V7M7 9V7M9 9V7M11 9V7M13 9V7M6 12h3v3H6zM11.5 16h1.500M11.500 13.500h1.500M17.500 12a3 3 0 0 1 0 4M19.500 10a6 6 0 0 1 0 8"/></svg></span><b>What is an Eigi Gadget?</b><span>A small board you talk to, out loud.</span></a>
+</div>
+
+<h2>What do you want to do?</h2>
+
+<div className="home-lists">
+<div>
+<h3>Work on my computer</h3>
+<a href="/eigi-desktop/getting-started">Install the app and do a first task</a>
+<a href="/eigi-desktop/projects">Work in a folder</a>
+<a href="/eigi-desktop/creations">Make documents, slides and pictures</a>
+<a href="/eigi-desktop/automations">Do something every morning</a>
+<a href="/eigi-desktop/messaging">Message Eigi from WhatsApp or Slack</a>
+</div>
+<div>
+<h3>Talk to my customers</h3>
+<a href="/voice-agents/quickstart">Build a voice agent</a>
+<a href="/voice-agents/calls">Get a phone number</a>
+<a href="/voice-agents/phone-books">Call a list of people</a>
+<a href="/voice-agents/web-widget">Put an agent on my website</a>
+<a href="/voice-agents/call-analysis">Get notes from every call</a>
+</div>
+<div>
+<h3>Build with Eigi</h3>
+<a href="/cli/scripts">Use Eigi in a script</a>
+<a href="/api-reference/introduction">Make a first API request</a>
+<a href="/mcp/introduction">Connect Claude, ChatGPT or Cursor</a>
+<a href="/eigi-agent/developer-api">Use Eigi from my own app</a>
+<a href="/voice-agents/webhooks">Hear when a call ends</a>
+</div>
+</div>
+
+<p className="home-help">New here? Read <a href="/learn/how-eigi-works">how Eigi works</a> or look up a <a href="/start/words">word you do not know</a>. Need a hand? Write to <a href="mailto:buddy@eigi.ai">buddy@eigi.ai</a>.</p>
+
+</div>

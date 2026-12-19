@@ -1,0 +1,86 @@
+---
+title: "What is a voice agent?"
+description: "An AI that talks to people for you, on the phone or on your website."
+---
+
+import Call from "/snippets/pictures/call.mdx";
+import CallSteps from "/snippets/pictures/call-steps.mdx";
+
+A voice agent is an AI you can have a spoken conversation with. It picks up the phone, or makes the call, and talks like a person would. You decide what it knows, how it sounds and what it may do.
+
+<Call />
+
+This is different from "press 1 for sales". The caller says what they need in their own words. They can interrupt, change their mind or ask something else.
+
+## What people use them for
+
+- **Answering calls** when the shop is closed or the line is busy
+- **Booking** appointments, and moving or cancelling them
+- **Calling leads** to ask a few questions and pass on the good ones
+- **Reminders** for payments, visits and deliveries
+- **A voice on your website**, so visitors can ask instead of search
+
+## What happens in a call
+
+<CallSteps />
+
+This repeats each time the caller speaks. The agent listens while it talks, so the caller can cut in. If the line goes quiet, it can check that the person is still there, and then end the call.
+
+When the call is over you can read every word of it, and let Eigi write a summary and fill in the details you asked for.
+
+## What you set up
+
+You build the agent in [Eigi Studio](https://studio.eigi.ai/agents). Each part has its own tab.
+
+| Tab | What you decide | Example |
+| --- | --- | --- |
+| **Agent** | Its language, first words, instructions, AI model and voice | "Hi, this is Maya from TechFlow. How can I help?" |
+| **Knowledge** | Documents it can look things up in | Your price list |
+| **Tools** | What it can do during a call | Check a booking, pass the call to a person, hang up |
+| **Analysis** | What to write down after each call | Did they book? On which day? |
+| **Widget** | How it looks on your website | A button in the corner |
+| **Advanced** | Remembering callers, and recording | Know a caller who rings again |
+
+You do not have to start from nothing. Describe the job in a sentence or two and Eigi writes the first version, or pick a starting point such as **Customer support**, **Appointment booking** or **Lead qualification**.
+
+## Where it can talk
+
+- **Phone, incoming.** People ring a number that you rent in Studio.
+- **Phone, outgoing.** You start one call, plan it for later, or call a whole [phone book](/voice-agents/phone-books).
+- **Your website.** Visitors press a button and speak. They can type too, if you turn that on.
+- **Your own app or device**, through the [API](/api-reference/introduction).
+
+## Voice agent or Buddy?
+
+| | Voice agent | [Buddy](/learn/buddies) |
+| --- | --- | --- |
+| Talks to | Your customers | You, and people you let in |
+| Where | Phone, website, your own app | Eigi, or a chat app |
+| You make it in | Studio | Eigi Desktop |
+| It has | A voice, a phone number, notes from each call | A chat, a memory, regular jobs |
+
+## What it costs
+
+A call is paid from your credits. The AI model and the voice are charged by how much you use them, so a cheaper model or voice makes a cheaper call. The line and the platform fee are charged for each minute you start. Open any call in **Conversation history** and choose **Cost** to see what each part came to.
+
+## Questions
+
+<AccordionGroup>
+  <Accordion title="Can it pass the call to a person?">
+    Yes. Turn on **Transfer call to another number** and say in the instructions when to use it. The agent leaves the call after that. It works for phone calls.
+  </Accordion>
+  <Accordion title="Does it speak my language?">
+    You choose its language when you build it. It can also follow a caller who changes language, if you turn on **Set language**. Try it with real sentences before you go live.
+  </Accordion>
+  <Accordion title="Are calls recorded?">
+    Phone calls can be recorded even when **Record calls** is off, so tell your callers. For calls on your website, **Record calls** decides. You always get the written conversation.
+  </Accordion>
+  <Accordion title="Does it remember people who call again?">
+    It can, if you turn on **Remember callers**. It keeps what each phone number told that agent.
+  </Accordion>
+  <Accordion title="Should I tell callers that it is an AI?">
+    Yes, we recommend it. The first message is a good place. Some countries also have rules about automated calls and about recording, so check the ones that apply to you.
+  </Accordion>
+</AccordionGroup>
+
+Next: [build your first voice agent](/voice-agents/quickstart).

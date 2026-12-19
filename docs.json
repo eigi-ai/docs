@@ -50,9 +50,48 @@
         "tab": "Home",
         "groups": [
           {
-            "group": "Start here",
+            "group": "Home",
             "pages": [
-              "index",
+              "index"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Learn",
+        "groups": [
+          {
+            "group": "The Eigi family",
+            "pages": [
+              "learn/what-is-eigi",
+              "learn/eigi-desktop",
+              "learn/eigi-cli",
+              "learn/voice-agents",
+              "learn/eigi-computer",
+              "learn/gadgets"
+            ]
+          },
+          {
+            "group": "Teammates",
+            "pages": [
+              "learn/buddies",
+              "learn/rooms"
+            ]
+          },
+          {
+            "group": "How it works",
+            "pages": [
+              "learn/how-eigi-works",
+              "learn/control",
+              "learn/memory",
+              "learn/skills-and-connectors",
+              "learn/on-its-own",
+              "learn/privacy"
+            ]
+          },
+          {
+            "group": "Good to know",
+            "pages": [
               "start/account",
               "start/words"
             ]
@@ -66,7 +105,8 @@
             "group": "Get started",
             "pages": [
               "eigi-desktop/getting-started",
-              "eigi-desktop/workspace"
+              "eigi-desktop/workspace",
+              "eigi-desktop/personalize"
             ]
           },
           {
@@ -85,14 +125,19 @@
               "eigi-desktop/plugins",
               "eigi-desktop/chrome-extension",
               "eigi-desktop/apps",
-              "eigi-desktop/messaging"
+              "eigi-desktop/messaging",
+              "eigi-desktop/voice-agents"
             ]
           },
           {
-            "group": "Buddies and voice agents",
+            "group": "Buddies",
             "pages": [
               "eigi-desktop/buddies",
-              "eigi-desktop/voice-agents"
+              "eigi-desktop/buddy-tasks",
+              "eigi-desktop/buddy-routines",
+              "eigi-desktop/buddy-channels",
+              "eigi-desktop/rooms",
+              "eigi-desktop/share-buddies"
             ]
           },
           {
@@ -184,7 +229,6 @@
           {
             "group": "Get started",
             "pages": [
-              "eigi-computer/introduction",
               "eigi-computer/getting-started"
             ]
           },
@@ -450,6 +494,10 @@
     {
       "source": "/eigi-gadgets/device-api",
       "destination": "/eigi-gadgets/getting-started"
+    },
+    {
+      "source": "/eigi-computer/introduction",
+      "destination": "/learn/eigi-computer"
     }
   ]
 }

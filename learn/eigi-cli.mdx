@@ -1,0 +1,42 @@
+---
+title: "What is the Eigi CLI?"
+description: "The same Eigi, in your terminal and your scripts."
+---
+
+import Cli from "/snippets/pictures/cli.mdx";
+
+The Eigi CLI is a command called `eigi`. Type it in a folder and you get a chat that can read, change and run things there. You do not need the desktop app.
+
+<Cli />
+
+## Two ways to use it
+
+**Talk to it.** Run `eigi` and ask. It stays open, shows each step, and asks when it needs your OK.
+
+**Put it in a script.** Run `eigi exec "your task"`. It does the task, prints the answer and stops. Use it in a build, a scheduled job, or with the output of another command.
+
+## When to choose it
+
+| You want to | Use |
+| --- | --- |
+| Work on code in the terminal you already have open | **CLI** |
+| Work on a server with no screen | **CLI** |
+| Run a task as one step of a script | **CLI** |
+| Make documents, slides and pictures and look at them | [Desktop](/learn/eigi-desktop) |
+| Answer WhatsApp or Slack from one place | Either. Desktop is easier to set up. |
+
+## Questions
+
+<AccordionGroup>
+  <Accordion title="Do I need the desktop app too?">
+    No. Each works alone. If you have both on one computer, they share one sign-in.
+  </Accordion>
+  <Accordion title="Can it break my project?">
+    It asks before risky steps, and `/undo` puts back the files the last reply changed. You can also start with `eigi --worktree` to work in a separate copy of your repository.
+  </Accordion>
+  <Accordion title="Is this the same as the voice agents command?">
+    No. There is an [older package for voice agents](/voice-agents/cli) that also uses the name `eigi`. To have both, read that page first.
+  </Accordion>
+</AccordionGroup>
+
+Next: [install the CLI](/cli/install).
