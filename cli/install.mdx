@@ -1,0 +1,86 @@
+---
+title: "Install the Eigi CLI"
+description: "One command puts Eigi in your terminal. You do not need the desktop app."
+---
+
+Not sure it is for you? Read [What is the Eigi CLI?](/learn/eigi-cli) first.
+
+## 1. Install
+
+<Tabs>
+  <Tab title="Mac and Linux">
+    ```bash
+    curl -fsSL https://downloads.eigi.ai/cli/install.sh | sh
+    ```
+
+    If it prints a line about your `PATH`, run that line too. It lets your terminal find `eigi`.
+  </Tab>
+  <Tab title="Windows">
+    ```powershell
+    powershell -ExecutionPolicy Bypass -c "irm https://downloads.eigi.ai/cli/install.ps1 | iex"
+    ```
+
+    Then open a new terminal.
+  </Tab>
+</Tabs>
+
+| System | You need | Download size |
+| --- | --- | --- |
+| Mac | Apple silicon (M1 or later) | About 285 MB |
+| Linux | 64-bit Intel or AMD, Ubuntu 24.04 or newer | About 300 MB |
+| Windows | 64-bit Windows 10 or 11 | About 530 MB |
+
+You do not need administrator rights. The installer checks that the download is genuine before it installs anything.
+
+## 2. Set up
+
+```bash
+eigi setup
+```
+
+This signs you in and helps you choose a model.
+
+## 3. Start a chat
+
+Go to a folder you want to work in and run:
+
+```bash
+eigi
+```
+
+Ask something small first: "What files are in this folder?"
+
+## Update
+
+```bash
+eigi update
+```
+
+## Already use Eigi Desktop?
+
+You can add the command from the app: open **Settings → Terminal** and choose **Install** beside **eigi command**. The app then keeps it up to date.
+
+The app and the terminal share your sign-in, chats and memory on the same computer.
+
+## Remove it
+
+<Tabs>
+  <Tab title="Mac and Linux">
+    ```bash
+    eigi runtime stop
+    ```
+
+    ```bash
+    rm -rf ~/.eigi/cli ~/.local/bin/eigi ~/.local/bin/eigi-agent
+    ```
+  </Tab>
+  <Tab title="Windows">
+    Run `eigi runtime stop`, then delete the folder `%LOCALAPPDATA%\Programs\Eigi\cli`.
+  </Tab>
+</Tabs>
+
+Your chats and settings stay on your computer. If you added the command from Eigi Desktop, choose **Remove** in **Settings → Terminal** instead.
+
+<Note>
+  The older [voice agents CLI](/voice-agents/cli) from npm is also called `eigi`. If you have both, run this one as `eigi-agent`.
+</Note>

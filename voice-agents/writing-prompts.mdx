@@ -1,0 +1,51 @@
+---
+title: "Write good instructions"
+description: "Tell your agent who it is, what to do, and how to speak."
+---
+
+The instructions, also called the prompt, decide how your agent behaves. Short and clear works best.
+
+## A simple shape
+
+```text
+# Who you are
+You are Maya. You answer the phone for TechFlow, a laptop repair shop.
+
+# How you speak
+Be warm and calm. Use short sentences.
+Ask one question at a time.
+
+# What to do
+1. Ask how you can help.
+2. For a repair, ask for the repair number and look it up.
+3. Read the number back to check it.
+4. Make sure the caller has what they need before you end the call.
+
+# When you are stuck
+If you do not know, say so and offer to pass the call to a person.
+Never guess a price or a date.
+```
+
+## Write for the ear
+
+- Ask for short answers: "Keep replies to one or two sentences."
+- Say numbers the way people speak: "twenty-five rupees", "March fifteenth".
+- Leave out lists, links and symbols. They sound strange out loud.
+- If callers mix languages, say which languages the agent may use.
+
+## Tell it when to use a tool
+
+Name the moment, not just the tool: "When the caller asks about an order, ask for the order number, then check the order."
+
+## Improve it
+
+1. Test with a normal call, a confused caller and an angry one.
+2. Read the transcripts in **Conversations**.
+3. Change one thing at a time, publish and test again.
+
+| Problem | Add this |
+| --- | --- |
+| Replies are too long | "Use one or two sentences." |
+| It goes off topic | "If asked about something else, say you can only help with repairs." |
+| It repeats itself | "If you have asked twice, offer to pass the call to a person." |
+| It goes quiet when the caller does | Turn on **User idle detection** on the **Agent** tab. |

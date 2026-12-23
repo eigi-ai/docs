@@ -1,0 +1,54 @@
+---
+title: "Add an agent to your website"
+description: "Let visitors talk or type to your agent on your own site."
+---
+
+## 1. Choose how it looks
+
+Open your agent's **Widget** tab in Studio. Set its place on the page, size and colours, and choose whether visitors can type as well as talk. Then publish.
+
+## 2. Add it to your page
+
+Paste this just before `</body>` and put in your agent's ID. The ID is in the address bar when the agent is open in Studio.
+
+```html
+<eigi-widget agent-id="YOUR_AGENT_ID"></eigi-widget>
+<script src="https://unpkg.com/@cliniq360/eigi-widget@latest/dist/eigi-widget.js"></script>
+```
+
+## 3. Try it
+
+Open your page over `https://` and click the widget. Your browser asks to use the microphone the first time.
+
+## Pass in details about the visitor
+
+```html
+<eigi-widget
+  agent-id="YOUR_AGENT_ID"
+  metadata='{"customer_name": "Asha", "plan": "premium"}'
+></eigi-widget>
+```
+
+Visitors can see this in the page, so never put passwords, keys or private details here.
+
+## In React or Vue
+
+```bash
+npm install @cliniq360/eigi-widget
+```
+
+```jsx
+import "@cliniq360/eigi-widget";
+
+export default function Support() {
+  return <eigi-widget agent-id="YOUR_AGENT_ID" />;
+}
+```
+
+## If it does not work
+
+| Problem | Check |
+| --- | --- |
+| Nothing shows up | The agent ID is right and the agent is published. |
+| The microphone does not work | The page uses `https://` and the visitor allowed the microphone. |
+| Your changes do not show | Publish the agent, then reload the page. |

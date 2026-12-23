@@ -1,10 +1,10 @@
 ---
 title: "Create a WebSocket voice session"
 openapi: "/api-reference/openapi.json POST /v1/public/websocket"
-description: "Get a short-lived connection for a device that speaks the Pipecat WebSocket protocol."
+description: "Connect your own device or app to a voice agent."
 ---
 
-For a server integration, supply an `agent_id` owned by the API key or OAuth account. A [paired Eigi board](/eigi-gadgets/device-api) can instead present its device token and use its own agent without supplying an ID. A key-bound board must also send a fresh DPoP proof.
+Send the `agent_id` of an agent you own. Make this request from your server, then pass the result to the device.
 
 ```bash
 curl 'https://api.eigi.ai/v1/public/websocket' \

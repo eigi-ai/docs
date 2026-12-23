@@ -1,0 +1,34 @@
+---
+title: "Call analysis"
+description: "Turn each call into notes and answers you can use."
+---
+
+After a call, Eigi can read the transcript and fill in the fields you choose.
+
+## Set it up
+
+1. Open your agent's **Analysis** tab and turn on **Analyse calls**.
+2. In **Analysis prompt**, say what to look for: "Find out why the person called and whether we solved it."
+3. Under **Fields to fill**, add a field for each answer.
+
+   | Field | Type |
+   | --- | --- |
+   | `reason_for_call` | String |
+   | `problem_solved` | Boolean |
+   | `items_ordered` | List |
+
+4. Publish and make a test call.
+
+## See the results
+
+Open the call in **Conversations** and choose the **Analysis** tab. You can also get the results with a [webhook](/voice-agents/webhooks) or the [API](/api-reference/public/get-conversation).
+
+## Get an email
+
+Eigi can email you when a call needs attention. Add a Boolean field such as `needs_follow_up`, then choose it under **When the trigger is yes**. When the answer is yes, Eigi emails the address on your account.
+
+## Tips
+
+- Ask for a few fields you will really use.
+- Say exactly what counts as yes: "True only if the caller asked for a refund."
+- Read a few transcripts to check the answers before you rely on them.

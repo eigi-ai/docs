@@ -1,40 +1,50 @@
 ---
-title: "Set up an Eigi Gadget"
-description: "Sign a Raspberry Pi into Studio, check its hardware, and talk to the agent on the board."
+title: "Set up a board"
+description: "Turn a Raspberry Pi into an Eigi you can talk to."
 ---
 
-An Eigi Gadget is a physical board with its own agent. You manage it in Studio. A voice call uses the microphone and speaker attached to the board, so you can start a call from your laptop and talk to the board in the room.
+New to boards? Read [What is an Eigi Gadget?](/learn/gadgets) first.
 
-## Add a Raspberry Pi
+## What you need
 
-You need Raspberry Pi OS Lite **64-bit**, a network connection, an Eigi account, and the **Eigi Pi test bundle**. The installer runs from the unpacked bundle. If you need a copy, [contact Eigi](mailto:buddy@eigi.ai). A microphone and speaker are needed for the voice check. You can verify sign-in with text chat first.
+- A Raspberry Pi Zero 2 W, 4 or 5, with its power supply
+- A microSD card of 16 GB or more
+- A microphone and speaker: a ReSpeaker HAT, or USB ones
+- An Eigi account
 
-1. Use Raspberry Pi Imager to set up the OS, Wi-Fi, and SSH. Boot the Pi and open its terminal or connect over SSH.
-2. Open [Gadgets → Add a board](https://studio.eigi.ai/gadgets/add) in Studio. Copy the Pi bundle to the Pi, unpack it, and change into the folder that contains `install.sh`.
-3. Run the install command **on the Pi**.
+## Set it up
 
-   ```bash
-   sudo bash install.sh
-   ```
+<Steps>
+  <Step title="Prepare the card">
+    With Raspberry Pi Imager, put **Raspberry Pi OS Lite (64-bit)** on the card. Set your Wi-Fi and turn on SSH in its settings. Then start the Pi.
+  </Step>
+  <Step title="Install Eigi">
+    Connect to the Pi and run:
 
-4. Open the link or scan the QR code shown in the terminal. Compare the code in Studio to the one on the Pi, approve it, then return to the Pi and press **Enter** to keep the sign-in.
-5. Confirm the board model and the connected parts in the installer. Once it starts the agent, open [your boards](https://studio.eigi.ai/gadgets) and select the board by name.
+    ```bash
+    curl -fsSL https://downloads.eigi.ai/boards/install | sudo bash
+    ```
 
-## Verify it works
+    Answer the questions about your microphone and speaker. The Pi then shows a code.
+  </Step>
+  <Step title="Connect it">
+    Open [Add a board](https://studio.eigi.ai/gadgets/add) in Studio, type the code, name your board and choose **Connect**. A code works for 15 minutes.
+  </Step>
+  <Step title="Say hello">
+    Choose a language and a voice, and play the test sound. Then say **"Hey Eigi"** and ask something.
+  </Step>
+</Steps>
 
-Open the board’s **Overview** and check its current status. If **Chat** is available, send “What can you do on this board?” and look for a reply in the same thread. From the board’s actions, choose **Test speaker** and **Test microphone**. When both work, select **Start a call**, speak near the board, and use **End call** when you finish.
+The board listens for "Hey Eigi" on its own. It sends nothing until it hears it.
 
-## Sign in without a screen
+## If something goes wrong
 
-For a Pi set up to use the Eigi software on first boot, open [Setup keys](https://studio.eigi.ai/gadgets/setup-keys). Create a key, give the board a name and choose its expiry. Download `eigi-setup-key.txt` while the key is visible and place it on the SD card’s **bootfs** partition. The board exchanges it once for its own credential. Withdraw an unused key in Studio or create a new one if it expires.
+Run these on the Pi.
 
-## If setup stalls
-
-| Symptom | What to check |
+| Problem | Run |
 | --- | --- |
-| The code expired | Start sign-in again and approve the new code before it expires. Complete the confirmation on the Pi when prompted. |
-| The board is missing or offline | Check the approving account, power, and Wi-Fi. Run `sudo eigi doctor` on the Pi. |
-| The board appears but audio is silent | Check the connected parts and mute state, then repeat the two sound tests. Run `sudo eigi setup` on the Pi if its wiring or audio hardware changed. |
-| A section is missing | Studio shows controls for commands supported by the installed board software. Pi setup is the guided installation path. An already provisioned ESP32 board can sign in using its code. |
-
-Once it is online, [manage the board and its devices](/eigi-gadgets/using-your-board).
+| The code ran out | `sudo eigi login` |
+| Setup stopped when the Pi restarted | `sudo eigi setup resume` |
+| No sound, or it does not hear you | `sudo eigi doctor` |
+| The Wi-Fi changed | `sudo eigi wifi` |
+| The board shows as offline | `sudo eigi status` |

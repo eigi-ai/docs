@@ -1,26 +1,35 @@
 ---
-title: "Connect a messaging account"
-description: "Reach Eigi from your phone or team chat and choose who answers."
+title: "Message Eigi from your phone"
+description: "Talk to Eigi from WhatsApp, Telegram, Slack, Discord or Instagram."
 ---
 
-In Desktop, open **Settings → Channels**, choose the service you want to use, and follow its connection steps. Keep Eigi running on the computer that owns the connection.
+## Connect an app
 
-| Service | What to connect | How to test |
-| --- | --- | --- |
-| WhatsApp | Open Linked devices on your phone and scan Eigi’s QR code. | In the default self-chat mode, send a message in **Message yourself**. |
-| Telegram | Provide the bot token from BotFather, then follow Eigi’s owner verification prompt. | Open the bot in Telegram and send it a direct message. |
-| Slack | Connect the Slack app with the bot and app tokens requested in setup. Confirm the workspace and the owner. | Send the bot a DM or mention it in a channel it has joined. |
-| Discord | Supply the bot token, add the bot to your server, and confirm the owner. | DM the bot or mention it in the selected server. |
+Open **Settings → Plugins**. Under **Chat apps**, choose the app.
 
-## Check who can talk to it
+| App | What you do |
+| --- | --- |
+| WhatsApp | On your phone, open **Linked devices** and scan the code. Then message yourself and Eigi answers. |
+| Telegram | Make a bot with BotFather in Telegram and paste its token. |
+| Slack | Choose **Add to Slack** and approve it in your browser. |
+| Discord | Choose **Add to Discord** and pick your server. |
+| Instagram | Sign in with a Business or Creator account. Eigi can reply within 24 hours of a person's last message. |
 
-On the channel’s settings page, review the rules for direct messages and groups. Let one person test access before opening it to a larger group. For WhatsApp, **Who Eigi answers** lets you switch from self-chat to replying to other people on a separate bot number.
+## Tell Eigi which account is yours
 
-**Who answers** controls whether an allowed conversation goes to Main or to a Buddy. For a single conversation, have the person message the bot first, then [route that conversation to a Buddy](/eigi-desktop/buddies#send-a-channel-chat-to-this-buddy).
+Open **Settings → People**, find your own account and choose **This is me**. Your private chat then works like the desktop, with your apps and projects.
 
-## When the bot is connected but silent
+## Choose who can use it
 
-- Check **Run on this computer**. A bot runs in one Eigi at a time. If the bot runs elsewhere, open that Eigi or use the channel’s controls to move it.
-- Check the owner verification step, the allowed people or groups, and any rule requiring a mention.
-- For Slack or Discord, use the connection page to check the bot’s permissions. Fix missing permissions in the service, then select **Check again**.
-- If WhatsApp is waiting for a scan, reopen Linked devices and scan the current code.
+On the app's page, **Who can message Eigi** decides who gets an answer. Try it with one person before you open it to a group.
+
+In Slack and Discord, each channel can have its own people, model, skills and project. Mention **@Eigi** in the channel to start.
+
+To have a Buddy answer instead, see [Buddies](/eigi-desktop/buddy-channels).
+
+## If Eigi does not reply
+
+1. Check that Eigi is open and your computer is awake.
+2. On the app's page, check **Run on this computer**. If the bot runs on another computer, choose **Move it here**.
+3. Check that the person is allowed, and that you mentioned **@Eigi** in a group.
+4. In Slack or Discord, look at **What the bot is allowed to do** and choose **Check again**.

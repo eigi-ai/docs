@@ -1,35 +1,83 @@
 ---
-title: "Create and connect a Buddy"
-description: "Give a Buddy a job, test its access, route a chat to it, and bring it into a Room."
+title: "Create a Buddy"
+description: "Make a teammate with its own job, and change it whenever you like."
 ---
 
-**Main** is the agent you talk to in your main chat. A **Buddy** is a teammate with a name, instructions, memory, and its own chat. For example, a Research Buddy can turn meeting notes into questions while Main continues helping you with other work.
+import Buddies from "/snippets/pictures/buddies.mdx";
 
-## Create your first Buddy
+New to Buddies? Read [What is a Buddy?](/learn/buddies) first. It takes two minutes.
 
-1. In Desktop, open **Settings → Buddies and Rooms → New Buddy**.
-2. Name it **Research**. Describe its job in a sentence, such as “Turn my meeting notes into three questions to investigate.” Choose a model or keep **Same as Main**, then select **Create Buddy**.
-3. Open Research’s chat and send “We’re choosing a new meeting time across three time zones. What should I find out first?” Its reply appears in the Buddy’s chat.
-4. Open **Buddy settings → Tasks from Main** to decide when Main may delegate. Choose **Always ask me** to review each handoff. In a main chat, ask “Have Research suggest three questions about our meeting schedule” and review the request.
+<Buddies />
 
-## Give the Buddy the right access
+## Make one
 
-Open the Buddy’s settings and choose **Skills** or **Connectors**. **Only the ones I pick** lets you select individual items. **Same as Main** uses the items available for sharing from Main. Sign in to the service under **Settings → Plugins → Connectors** if it needs an account. Test the connection in the Buddy’s own chat with a read, such as “List the titles of my next two calendar events.”
+<Steps>
+  <Step title="Open the form">
+    Under **Buddies** in the sidebar, choose **New Buddy**.
+  </Step>
+  <Step title="Say who it is">
+    Pick a colour or choose **Use a photo**, and type a **Name**.
+  </Step>
+  <Step title="Say what it is for">
+    Fill in **What should this Buddy help with?** This becomes its instructions. You can also start from a suggestion: **Researcher**, **Planner** or **Writer**.
+  </Step>
+  <Step title="Create it">
+    Leave **Model** on **Same as Main**, or pick another. Then choose **Create Buddy**.
+  </Step>
+</Steps>
 
-Under **Memory**, choose **Separate memory for each person** for individual conversations, or **One shared memory** if everyone talking to this Buddy should draw on the same notes. The Buddy keeps its own memory apart from Main’s.
+Its chat opens with a few ways to start. Choose one, or just write.
 
-## Send a channel chat to this Buddy
+You can also ask for one in your Main chat: "Make a Buddy called Reese who does my market research."
 
-1. [Connect a messaging account](/eigi-desktop/messaging) and send its bot a first message.
-2. In **Buddy settings → Channels**, select **Add a person or group** and pick the conversation. For an entire account’s private messages, use the account switch and confirm who should answer. Groups have their own routes.
-3. Send a second message from that conversation. In the Buddy’s **Channels** settings, find the conversation under **Goes to Research now** and open its chat when available.
+## Write good instructions
 
-If the person is missing, have them message the bot once and check the channel’s access rules. If the route says it runs on another computer, edit it on the computer running the bot. To hand the conversation back, remove its explicit route and check the account default.
+Say what it does, how you like it, and what it must not do.
 
-## Work together in a Room
+> Draft posts, messages and letters in my voice. Use short sentences and no buzzwords. Give me two versions when the tone matters. Never post anything yourself.
 
-With at least two active Buddies, choose **New Room** in **Buddies and Rooms**. Give it a name and a purpose, add members, and choose the lead. Try “Research, list two options. Have the lead summarize the tradeoffs.” Reopen the Room to continue its shared conversation.
+If it keeps getting something wrong, add one line about that. You do not have to write it all on the first day.
 
-For recurring work, open the Buddy’s **Routines**. **Proactive help** lets you choose which updates warrant a notification, how often the Buddy checks, and its quiet hours. Its source list shows what it can read and which connections need sign-in. **Pause** in Buddy settings stops new work and keeps the Buddy’s profile, chats, and memory.
+## Change its settings
 
-Looking for someone else’s Buddy or a voice agent’s API ID? [Find and share agents in Studio](/eigi-agent/registry).
+Open the Buddy's chat and choose **Settings** at the top right. Changes to its name, instructions, model and skills count after you choose **Save**, in every chat, Room and job it has. Routines and proactive help change at once.
+
+| Setting | What it is for |
+| --- | --- |
+| **Name** and look | How you recognise it |
+| **What it does** | Its instructions |
+| **Model** | The model and effort for all its work |
+| **Skills and connectors** | **Same as Main**, or **Only the ones I pick** |
+| **Routines** | [Jobs it does on a schedule](/eigi-desktop/buddy-routines) |
+| **Proactive help** | [What it watches for you](/eigi-desktop/buddy-routines#proactive-help) |
+
+**More settings** has the rest:
+
+| Setting | What it is for |
+| --- | --- |
+| **Title** and **Description** | A short role under its name, such as "Travel" |
+| **Memory** | What it has learned, and who shares it |
+| **Tasks from Main** | [Whether Main may hand it work](/eigi-desktop/buddy-tasks#let-main-hand-work-over) |
+| **Channels** | [Who it answers on chat apps](/eigi-desktop/buddy-channels) |
+
+## Choose who shares its memory
+
+Under **More settings → Memory** you pick one:
+
+- **Separate memory for each person.** What it learns from you stays apart from what it learns from others. This is the normal choice.
+- **One shared memory.** Everyone who writes to it uses the same memory. Good for a team.
+
+If you change this later, the Buddy starts a fresh chat and nothing is copied over.
+
+## Pause, copy or delete
+
+These are at the bottom of **More settings**.
+
+| Choose | What happens |
+| --- | --- |
+| **Pause** | It stops taking work. Its chats and memory are kept. **Resume** brings it back. |
+| **Copy** | You get a second one, paused, without the chats or the memory. |
+| **Share** | You save a copy [for someone else](/eigi-desktop/share-buddies). |
+| **Delete** | It leaves the sidebar and stops working. |
+
+You can have up to 16 Buddies.

@@ -1,0 +1,62 @@
+---
+title: "Voice agents CLI"
+description: "Manage voice agents, prompts and calls from a script."
+---
+
+<Note>
+  Looking for Eigi in your terminal? That is the [Eigi CLI](/cli/install). This page is about a separate npm package for voice agents. Both use the command `eigi`, so use `npx` here if you have both.
+</Note>
+
+## Start
+
+You need Node.js 18 or later and an [API key](/start/account#api-keys).
+
+```bash
+export EIGI_API_KEY="your-key"
+```
+
+```bash
+npx @cliniq360/eigi-cli agents list
+```
+
+Or install it with `npm install -g @cliniq360/eigi-cli` and run `eigi agents list`.
+
+## Create an agent
+
+Look up the names you need first, because models change:
+
+```bash
+npx @cliniq360/eigi-cli providers list
+```
+
+```bash
+npx @cliniq360/eigi-cli voices list --provider CARTESIA --language en
+```
+
+Then create it:
+
+```bash
+npx @cliniq360/eigi-cli agents create \
+  --name "Support" --type INBOUND \
+  --stt-provider DEEPGRAM --stt-model nova-3 --stt-language en \
+  --llm-provider OPENAI --llm-model gpt-6-luna \
+  --tts-provider CARTESIA --tts-model sonic-3.6 --tts-language en \
+  --tts-voice-id YOUR_VOICE_ID \
+  --prompt-file ./prompt.txt \
+  --first-message "Hello, how can I help?"
+```
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `agents` | List, get, create, update or delete agents |
+| `prompts` | Manage prompts and their versions |
+| `chat` | Type to an agent |
+| `calls outbound` | Make a call |
+| `conversations` | List or read past conversations |
+| `providers`, `voices`, `mobile-numbers` | Look up what you can use |
+
+Add `--json` to most commands to use the result in a script.
+
+To work with voice agents from an AI app such as Claude, use the [MCP server](/mcp/introduction) instead.

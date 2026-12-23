@@ -1,0 +1,36 @@
+---
+title: "Prompts and variables"
+description: "Reuse instructions, go back to an older version, and fill in details for each call."
+---
+
+## Save a prompt
+
+1. Open **Prompts** in Studio and choose **New prompt**.
+2. Give it a name and choose **System prompt** for what the agent says, or **Analysis** for notes after a call.
+3. Write it, or pick one from **Browse all templates**, then choose **Create prompt**.
+
+You can use one prompt in many agents.
+
+## Versions
+
+When you edit the instructions inside an agent and publish, Eigi saves a new version. Open the prompt in **Prompts** to see every version and compare two of them.
+
+To go back, open the agent, choose the older version beside **Instructions**, and publish.
+
+## Variables
+
+A variable is a blank that gets filled in for each call. Type `{{` while you write to add one:
+
+```text
+You are calling {{customer_name}} about order {{order_id}}.
+```
+
+These fill themselves in:
+
+| Variable | Value |
+| --- | --- |
+| `{{customer_mobile_number}}` | The caller's number |
+| `{{date}}` | Today's date |
+| `{{language}}` | The agent's language |
+
+The rest come from your [phone book](/voice-agents/phone-books), the [API](/api-reference/public/outbound-call) or your [website](/voice-agents/web-widget). When you test an agent, Studio asks you for them.

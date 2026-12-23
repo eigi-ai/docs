@@ -1,0 +1,31 @@
+---
+title: "Work on code"
+description: "Make a change in a repository, look at it and review it."
+---
+
+## Make a change
+
+1. [Add your repository](/eigi-desktop/projects) as a project and start a chat.
+2. Ask for one change. Use **Plan mode** if you want to read a plan first.
+3. Open the **Changes** tab to see every edit.
+
+## Keep it separate with a worktree
+
+A worktree is a second copy of your repository, so Eigi's work does not touch yours. In a new chat, choose **+ → Work in a folder → New worktree…**.
+
+## Review code
+
+| Type | Eigi reviews |
+| --- | --- |
+| `/review` | Changes you have not committed |
+| `/review branch` | Everything on your branch |
+| `/review commit <id>` | One commit |
+| `/review pr <number>` | A pull request |
+
+Add `low`, `medium` or `high` after `/review` to set how thorough it is. To fix what it found, choose **Apply fixes** on the review card.
+
+## Project rules
+
+Eigi reads `AGENTS.md` and `CLAUDE.md` in your repository. Put your coding rules there, or choose **Instructions…** in the project's menu.
+
+Git, worktree, hook and review preferences are under **Coding** in Settings.

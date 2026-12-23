@@ -1,24 +1,29 @@
 ---
-title: "Schedules, routines, and webhook triggers"
-description: "Schedule work for Main or a Buddy and see whether the result reached its destination."
-icon: "clock"
+title: "Schedules and triggers"
+description: "Have Eigi work at set times, or when something happens somewhere else."
 ---
 
-Open **Automations** on a running Eigi Computer. Choose **Main** for the computer’s schedules and incoming triggers, or choose a Buddy to see its routines.
+## Do something on a schedule
 
-## Schedule a first task
+Just ask in a chat:
 
-1. In chat, ask “Every weekday at 9 AM in Europe/London, send me a reminder to review my notes.” Include the destination if you want a connected channel to receive it.
-2. Open **Automations → Schedules** for Main, or **Routines** for the Buddy. Review the saved instructions, time, and delivery destination. You can also create the schedule here.
-3. After the scheduled time, inspect the run history. Execution records tell you whether the task ran. Delivery status tells you whether the result reached the chosen chat.
-4. Pause a schedule when you want to keep its settings for later. The cloud computer needs to be running when you expect it to do the work.
+> Every weekday at 9 AM India time, send me a reminder on WhatsApp to review my notes.
 
-## Trigger a task from another service
+Or open **Automations → Schedules** and choose **New schedule**. Look in the **Runs** tab to see what happened each time.
 
-For example, a GitHub repository can notify your Eigi Computer when an issue opens.
+## Do something when an event happens
 
-1. Choose **Main → Triggers → New trigger** in Automations. Configure the route and what should happen to an incoming event.
-2. Copy the URL into the sending service’s webhook settings. Configure the route’s signing secret there too. A GitHub sender can sign deliveries using its webhook secret.
-3. Send a test event, inspect the sender’s delivery status, and check the resulting action in Studio.
+For example, have Eigi look at each new issue in a GitHub repository.
 
-The URL routes the event to your computer. The signature verifies the sender. For signature headers and HTTP results, see [Trigger an agent webhook](/api-reference/public/agent-webhook).
+1. Open **Automations → Triggers** and choose **New trigger**.
+2. Choose **Run my agent when something happens**, and say what Eigi should do.
+3. Copy the **Address** and the **Secret key** into the other service. The key is shown once.
+4. Send a test event and look in **Runs**.
+
+The other service must sign its messages with the secret key. GitHub does this for you. For your own code, see [Trigger an agent](/api-reference/public/agent-webhook).
+
+## React to chat messages
+
+**Chat rules** let Eigi act on an emoji, a word, a new member or a quiet thread in Discord, Slack and Telegram.
+
+Your Eigi Computer must be on for any of these to run.

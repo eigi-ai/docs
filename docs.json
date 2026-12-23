@@ -1,11 +1,37 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "eigi.ai Documentation",
+  "name": "Eigi Docs",
   "colors": {
-    "primary": "#0A0A0A",
-    "light": "#FEFFF8",
-    "dark": "#000000"
+    "primary": "#1C6B38",
+    "light": "#8CC9A0",
+    "dark": "#15522B"
+  },
+  "background": {
+    "color": {
+      "light": "#FAF7EF",
+      "dark": "#111A15"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Newsreader",
+      "weight": 400
+    },
+    "body": {
+      "family": "Geist"
+    }
+  },
+  "appearance": {
+    "default": "light"
+  },
+  "styling": {
+    "codeblocks": {
+      "theme": {
+        "light": "github-light",
+        "dark": "github-dark"
+      }
+    }
   },
   "favicon": "/favicon.svg",
   "api": {
@@ -21,80 +47,178 @@
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Home",
         "groups": [
           {
-            "group": "Getting Started",
+            "group": "Home",
             "pages": [
-              "index",
-              "quickstart",
-              "essentials/platform-terminology",
-              "essentials/supported-providers"
-            ]
-          },
-          {
-            "group": "CLI",
-            "pages": ["cli/introduction", "cli/configuration"]
-          },
-          {
-            "group": "MCP Server",
-            "pages": ["mcp/introduction"]
-          },
-          {
-            "group": "Claude Code Plugin",
-            "pages": ["plugins/introduction"]
-          },
-          {
-            "group": "Webhooks",
-            "pages": ["webhooks/introduction"]
-          },
-          {
-            "group": "Platform Features",
-            "pages": [
-              "features/agent-builder",
-              "features/prompt-management",
-              "features/call-management",
-              "features/call-analysis",
-              "features/phonebook",
-              "features/connect-your-own-harness",
-              "features/tools-integrations",
-              "features/widget-chat",
-              "features/notifications",
-              "features/scaling-performance"
-            ]
-          },
-          {
-            "group": "Configuration",
-            "pages": [
-              "essentials/prompting-guide",
-              "essentials/voice-profiles",
-              "essentials/video-avatars",
-              "essentials/web-widget"
+              "index"
             ]
           }
         ]
       },
       {
-        "tab": "Eigi Desktop",
+        "tab": "Learn",
         "groups": [
           {
-            "group": "Use Desktop",
+            "group": "The Eigi family",
             "pages": [
-              "eigi-desktop/getting-started",
-              "eigi-desktop/workspace",
-              "eigi-desktop/projects",
-              "eigi-desktop/apps",
-              "eigi-desktop/chrome-extension",
-              "eigi-desktop/buddies",
-              "eigi-desktop/messaging"
+              "learn/what-is-eigi",
+              "learn/eigi-desktop",
+              "learn/eigi-cli",
+              "learn/voice-agents",
+              "learn/eigi-computer",
+              "learn/gadgets"
             ]
           },
           {
-            "group": "Eigi Agent",
+            "group": "Teammates",
             "pages": [
-              "eigi-agent/terminal",
-              "eigi-agent/developer-api",
-              "eigi-agent/registry"
+              "learn/buddies",
+              "learn/rooms"
+            ]
+          },
+          {
+            "group": "How it works",
+            "pages": [
+              "learn/how-eigi-works",
+              "learn/control",
+              "learn/memory",
+              "learn/skills-and-connectors",
+              "learn/on-its-own",
+              "learn/privacy"
+            ]
+          },
+          {
+            "group": "Good to know",
+            "pages": [
+              "start/account",
+              "start/words"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Desktop",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "eigi-desktop/getting-started",
+              "eigi-desktop/workspace",
+              "eigi-desktop/personalize"
+            ]
+          },
+          {
+            "group": "Work with Eigi",
+            "pages": [
+              "eigi-desktop/projects",
+              "eigi-desktop/models",
+              "eigi-desktop/permissions",
+              "eigi-desktop/creations",
+              "eigi-desktop/automations"
+            ]
+          },
+          {
+            "group": "Connect",
+            "pages": [
+              "eigi-desktop/plugins",
+              "eigi-desktop/chrome-extension",
+              "eigi-desktop/apps",
+              "eigi-desktop/messaging",
+              "eigi-desktop/voice-agents"
+            ]
+          },
+          {
+            "group": "Buddies",
+            "pages": [
+              "eigi-desktop/buddies",
+              "eigi-desktop/buddy-tasks",
+              "eigi-desktop/buddy-routines",
+              "eigi-desktop/buddy-channels",
+              "eigi-desktop/rooms",
+              "eigi-desktop/share-buddies"
+            ]
+          },
+          {
+            "group": "Code",
+            "pages": [
+              "eigi-desktop/code",
+              "eigi-desktop/servers"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "eigi-desktop/shortcuts",
+              "eigi-desktop/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "CLI",
+        "groups": [
+          {
+            "group": "Eigi in your terminal",
+            "pages": [
+              "cli/install",
+              "cli/chat",
+              "cli/scripts",
+              "cli/commands"
+            ]
+          },
+          {
+            "group": "Build on it",
+            "pages": [
+              "eigi-agent/developer-api"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Voice Agents",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "voice-agents/quickstart",
+              "voice-agents/agent-settings"
+            ]
+          },
+          {
+            "group": "Build your agent",
+            "pages": [
+              "voice-agents/writing-prompts",
+              "voice-agents/prompts",
+              "voice-agents/models",
+              "voice-agents/voices",
+              "voice-agents/knowledge",
+              "voice-agents/tools",
+              "voice-agents/custom-model"
+            ]
+          },
+          {
+            "group": "Put it to work",
+            "pages": [
+              "voice-agents/calls",
+              "voice-agents/phone-books",
+              "voice-agents/web-widget"
+            ]
+          },
+          {
+            "group": "After the call",
+            "pages": [
+              "voice-agents/call-analysis",
+              "voice-agents/webhooks"
+            ]
+          },
+          {
+            "group": "Use it from other tools",
+            "pages": [
+              "mcp/introduction",
+              "plugins/introduction",
+              "voice-agents/cli"
             ]
           }
         ]
@@ -103,46 +227,39 @@
         "tab": "Eigi Computer",
         "groups": [
           {
-            "group": "Overview",
+            "group": "Get started",
             "pages": [
-              "eigi-computer/introduction",
               "eigi-computer/getting-started"
             ]
           },
           {
-            "group": "Everyday Use",
+            "group": "Use it",
             "pages": [
               "eigi-computer/chat",
               "eigi-computer/channels",
-              "eigi-computer/automation"
+              "eigi-computer/automation",
+              "eigi-computer/memory"
             ]
           },
           {
-            "group": "Memory",
-            "pages": ["eigi-computer/memory"]
-          },
-          {
-            "group": "Extend",
+            "group": "Add to it",
             "pages": [
               "eigi-computer/connectors",
-              "eigi-computer/plugins"
+              "eigi-computer/plugins",
+              "eigi-computer/share-buddies",
+              "eigi-computer/settings"
             ]
-          },
-          {
-            "group": "Control",
-            "pages": ["eigi-computer/settings"]
           }
         ]
       },
       {
-        "tab": "Eigi Gadgets",
+        "tab": "Gadgets",
         "groups": [
           {
             "group": "Boards",
             "pages": [
               "eigi-gadgets/getting-started",
-              "eigi-gadgets/using-your-board",
-              "eigi-gadgets/device-api"
+              "eigi-gadgets/using-your-board"
             ]
           }
         ]
@@ -152,7 +269,9 @@
         "groups": [
           {
             "group": "Overview",
-            "pages": ["api-reference/introduction"]
+            "pages": [
+              "api-reference/introduction"
+            ]
           },
           {
             "group": "Conversations",
@@ -208,7 +327,7 @@
             ]
           },
           {
-            "group": "Personal Agent",
+            "group": "Your Eigi",
             "pages": [
               "api-reference/public/personal-models",
               "api-reference/public/personal-chat",
@@ -232,8 +351,8 @@
     "global": {
       "anchors": [
         {
-          "anchor": "Dashboard",
-          "href": "https://eigi.ai",
+          "anchor": "Studio",
+          "href": "https://studio.eigi.ai",
           "icon": "grid"
         },
         {
@@ -251,14 +370,14 @@
   "navbar": {
     "links": [
       {
-        "label": "Contact Support",
+        "label": "Support",
         "href": "mailto:buddy@eigi.ai"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Login to Dashboard",
-      "href": "https://eigi.ai"
+      "label": "Open Studio",
+      "href": "https://studio.eigi.ai"
     }
   },
   "contextual": {
@@ -278,5 +397,107 @@
       "x": "https://x.com/eigi_ai",
       "linkedin": "https://linkedin.com/company/eigi-ai"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/quickstart",
+      "destination": "/voice-agents/quickstart"
+    },
+    {
+      "source": "/features/agent-builder",
+      "destination": "/voice-agents/agent-settings"
+    },
+    {
+      "source": "/features/prompt-management",
+      "destination": "/voice-agents/prompts"
+    },
+    {
+      "source": "/essentials/prompting-guide",
+      "destination": "/voice-agents/writing-prompts"
+    },
+    {
+      "source": "/essentials/supported-providers",
+      "destination": "/voice-agents/models"
+    },
+    {
+      "source": "/essentials/voice-profiles",
+      "destination": "/voice-agents/voices"
+    },
+    {
+      "source": "/features/tools-integrations",
+      "destination": "/voice-agents/tools"
+    },
+    {
+      "source": "/features/connect-your-own-harness",
+      "destination": "/voice-agents/custom-model"
+    },
+    {
+      "source": "/features/call-management",
+      "destination": "/voice-agents/calls"
+    },
+    {
+      "source": "/features/phonebook",
+      "destination": "/voice-agents/phone-books"
+    },
+    {
+      "source": "/features/call-analysis",
+      "destination": "/voice-agents/call-analysis"
+    },
+    {
+      "source": "/features/notifications",
+      "destination": "/voice-agents/call-analysis"
+    },
+    {
+      "source": "/features/widget-chat",
+      "destination": "/voice-agents/web-widget"
+    },
+    {
+      "source": "/features/scaling-performance",
+      "destination": "/voice-agents/quickstart"
+    },
+    {
+      "source": "/essentials/web-widget",
+      "destination": "/voice-agents/web-widget"
+    },
+    {
+      "source": "/essentials/video-avatars",
+      "destination": "/voice-agents/models"
+    },
+    {
+      "source": "/essentials/platform-features",
+      "destination": "/voice-agents/quickstart"
+    },
+    {
+      "source": "/essentials/platform-terminology",
+      "destination": "/start/words"
+    },
+    {
+      "source": "/webhooks/introduction",
+      "destination": "/voice-agents/webhooks"
+    },
+    {
+      "source": "/cli/introduction",
+      "destination": "/cli/install"
+    },
+    {
+      "source": "/cli/configuration",
+      "destination": "/voice-agents/cli"
+    },
+    {
+      "source": "/eigi-agent/terminal",
+      "destination": "/cli/install"
+    },
+    {
+      "source": "/eigi-agent/registry",
+      "destination": "/eigi-computer/share-buddies"
+    },
+    {
+      "source": "/eigi-gadgets/device-api",
+      "destination": "/eigi-gadgets/getting-started"
+    },
+    {
+      "source": "/eigi-computer/introduction",
+      "destination": "/learn/eigi-computer"
+    }
+  ]
 }
