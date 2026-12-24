@@ -50,11 +50,29 @@ eigi
 
 Ask something small first: "What files are in this folder?"
 
+The first time in a folder, Eigi asks whether you trust it. Say yes to let the chat work there.
+
 ## Update
 
 ```bash
 eigi update
 ```
+
+If Eigi is already running, it stays on the old version until it restarts. Stop it, and the next chat starts the new one:
+
+```bash
+eigi runtime stop
+```
+
+## Keep Eigi running
+
+Eigi starts when you open a chat and stops by itself after ten quiet minutes. If you use chat apps or schedules, start it every time you sign in to your computer:
+
+```bash
+eigi runtime install
+```
+
+To undo that, run `eigi runtime uninstall`.
 
 ## Already use Eigi Desktop?
 
@@ -78,6 +96,8 @@ The app and the terminal share your sign-in, chats and memory on the same comput
     Run `eigi runtime stop`, then delete the folder `%LOCALAPPDATA%\Programs\Eigi\cli`.
   </Tab>
 </Tabs>
+
+If you ran `eigi runtime install`, run `eigi runtime uninstall` first.
 
 Your chats and settings stay on your computer. If you added the command from Eigi Desktop, choose **Remove** in **Settings → Terminal** instead.
 

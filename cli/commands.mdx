@@ -24,8 +24,10 @@ Run `eigi --help` for the full list, or add `--help` to any command, such as `ei
 | `eigi setup` | Sign in and choose a model |
 | `eigi login`, `eigi logout` | Sign in or out. `--device` lets you approve from another device |
 | `eigi update` | Get the newest version |
-| `eigi doctor` | Find problems |
-| `eigi runtime` | Start or stop Eigi in the background |
+| `eigi doctor` | Find problems. `--live` also tests connectors and the browser |
+| `eigi runtime` | Start or stop Eigi in the background, or start it when you sign in |
+| `eigi config` | See the settings a chat uses |
+| `eigi home` | See where Eigi keeps its data |
 | `eigi completion` | Tab completion for bash, zsh, fish or PowerShell |
 
 ## Chats and code
@@ -33,10 +35,12 @@ Run `eigi --help` for the full list, or add `--help` to any command, such as `ei
 | Command | What it is for |
 | --- | --- |
 | `eigi sessions` | List, search, rename, export or delete chats |
+| `eigi threads`, `eigi tasks` | A chat's threads, and background agent tasks |
 | `eigi review` | See and review changes |
 | `eigi project` | Projects, rules and notes |
 | `eigi worktree`, `eigi git`, `eigi pulls` | Worktrees, Git and pull requests |
 | `eigi files`, `eigi artifacts` | Files, and things Eigi made |
+| `eigi comments` | Read comments on a dashboard or whiteboard |
 
 ## Models and tools
 
@@ -44,8 +48,11 @@ Run `eigi --help` for the full list, or add `--help` to any command, such as `ei
 | --- | --- |
 | `eigi models` | List models or set the default |
 | `eigi providers`, `eigi endpoints` | Your plans, keys and own model servers |
+| `eigi marketplace` | Find, install and update Buddies, plugins and skills |
 | `eigi connectors`, `eigi plugins`, `eigi skills` | Services, plugins and skills |
 | `eigi tools`, `eigi http-tools` | Built-in tools, and your own web requests |
+| `eigi browser`, `eigi computer` | Check the browser and computer use |
+| `eigi recordings` | Look at recorded sessions |
 | `eigi keys` | Keys your skills need |
 | `eigi memory` | See, correct or forget what Eigi remembers |
 
@@ -54,6 +61,8 @@ Run `eigi --help` for the full list, or add `--help` to any command, such as `ei
 | Command | What it is for |
 | --- | --- |
 | `eigi permissions` | How much Eigi asks |
+| `eigi grants` | Preview a change to what Eigi may use, then apply it |
+| `eigi command-rules` | Terminal commands you chose to remember |
 | `eigi channels`, `eigi people` | Chat apps, and who can use them |
 | `eigi api` | The [Developer API](/eigi-agent/developer-api) |
 | `eigi privacy`, `eigi storage` | Privacy choices and saved data |
@@ -63,6 +72,62 @@ Run `eigi --help` for the full list, or add `--help` to any command, such as `ei
 
 | Command | What it is for |
 | --- | --- |
-| `eigi buddies`, `eigi rooms` | Buddies and Rooms |
+| `eigi buddies`, `eigi rooms` | [Buddies and Rooms](/cli/buddies) |
+| `eigi shares` | Buddies you sent to people. Take one back with `revoke` |
 | `eigi schedules` | Tasks that run by themselves |
+| `eigi automations` | Rules that react to messages in your chat apps |
 | `eigi remote-env` | Your servers |
+
+## Options
+
+These go with `eigi` and most commands.
+
+| Option | What it does |
+| --- | --- |
+| `--cwd <folder>` | Work in this folder without asking |
+| `--worktree` | Work in a separate copy of your repository |
+| `--environment <name>` | Run on one of your servers. `--env` for short |
+| `--remote` | Run on the server you picked with `eigi remote-env use` |
+| `--profile <name>` | Keep a separate set of chats and settings |
+| `--json` | Print output a script can read |
+| `--version`, `--help` | See the version, or help |
+
+## Examples
+
+Run a task every weekday at 9:
+
+```bash
+eigi schedules create --cron "0 9 * * 1-5" "Summarise my unread email"
+```
+
+Add a connector, then sign in to it:
+
+```bash
+eigi connectors add linear --url https://mcp.linear.app/mcp
+```
+
+```bash
+eigi connectors login linear
+```
+
+Save a key. Eigi asks for the value and keeps it hidden as you type:
+
+```bash
+eigi keys set OPENWEATHER_KEY
+```
+
+Find something in the marketplace and install it. Eigi asks you to confirm. In a script, add `--yes`:
+
+```bash
+eigi marketplace search pdf
+```
+
+```bash
+eigi marketplace install skill:summarize
+```
+
+Save a chat as a file:
+
+```bash
+eigi sessions export <id> > chat.md
+```
