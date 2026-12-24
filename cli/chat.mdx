@@ -15,17 +15,91 @@ description: "Start, continue and steer a chat without leaving your terminal."
 
 ## Inside a chat
 
-| Type or press | To |
+Type `/` to see every command. These are the ones you will use most.
+
+| Type | To |
 | --- | --- |
-| `@` | Add a file |
+| `@` | Point Eigi at a file |
+| `/attach <file>` | Attach a file to your next message |
+| `/new` | Start a new chat with your next message |
+| `/clear` | Clear the screen and start fresh |
+| `/resume` | Switch to another chat, from the app or the terminal |
 | `/model` | Change the model |
-| `/permissions`, or **Shift+Tab** | Change how much Eigi asks: Plan, Ask first or Auto |
-| `/goal` | Give Eigi an outcome to work towards |
-| `/review` | Review your code changes |
-| `/undo` | Put back the files the last reply changed |
-| `/connect` | Connect WhatsApp, Telegram, Slack or Discord |
+| `/side <question>` | Ask about this chat without adding to it |
+| `/edit`, `/retry` | Change an earlier message, or run the last turn again |
+| `/stop` | Stop the running turn |
+| `/context`, `/compact` | See how full the chat is, or shorten it |
 | `/usage` | See your spending and balance |
-| `/help` | See every command |
+| `/help` | See every keyboard shortcut |
+
+## Choose how much Eigi asks
+
+Type `/permissions` and a level, or press **Shift+Tab** to move between the first three.
+
+| Level | What Eigi may do |
+| --- | --- |
+| `/permissions plan` | **Plan.** Read only. Eigi writes a plan first |
+| `/permissions ask` | **Ask first.** Asks before edits and commands that make changes |
+| `/permissions granted` | **Auto.** Edits files in folders you granted |
+| `/permissions full` | **Full access** for this chat. Eigi asks you to confirm |
+
+## Work on code
+
+| Type | To |
+| --- | --- |
+| `/plan` | Get a plan. Nothing changes until you say yes |
+| `/review branch` | Review this branch |
+| `/review pr <number>` | Review a pull request |
+| `/review diffs` | Just show the changes |
+| `/undo`, `/redo` | Put back the files the last reply changed, or apply them again |
+| `/project <folder>` | Move the chat into a project |
+| `/worktree` | Move the chat into its own copy of the repository |
+| `/rules` | See or change the project's standing rules |
+
+## Give it longer work
+
+| Type | To |
+| --- | --- |
+| `/goal <outcome>` | Give Eigi an outcome to work towards |
+| `/goal pause`, `resume`, `clear` | Pause, carry on with, or drop the goal |
+| `/goal budget <1–64>` | Pause the goal, and set how many checks it gets when you resume it |
+| `/goals` | See the goal and how its checks went |
+| `/persistent <outcome>` | Work for up to 24 checks, and pause if progress stalls |
+| `/thread <task>` | Start a task in a thread, so this chat stays free |
+| `/threads`, `/tasks` | See this chat's threads and subagents |
+
+## Add skills and services
+
+| Type | To |
+| --- | --- |
+| `/skills` | Browse skills. `/skill-name <task>` runs one |
+| `/plugins` | Turn an installed plugin on or off |
+| `/connectors` | Add or check a connector, sign in, or remove it |
+| `/marketplace` | Find and install Buddies, plugins and skills |
+| `/connect <app>` | Connect WhatsApp, Telegram, Slack or Discord |
+| `/memory` | Choose whether chats use memory |
+| `/buddies`, `/rooms` | Work with [Buddies and Rooms](/cli/buddies) |
+
+## Keyboard shortcuts
+
+Press **?** on an empty message to see these in the chat.
+
+| Press | To |
+| --- | --- |
+| **Shift+Enter** or **Ctrl+J** | Start a new line |
+| **Esc** | Stop the running turn |
+| **Tab** | While Eigi works, choose whether your message joins this turn or waits for the next |
+| **Shift+Tab** | Change how much Eigi asks |
+| **Ctrl+O** | Show everything each step printed |
+| **Ctrl+P** | Open the command palette |
+| **Ctrl+T** | See this chat's threads |
+| **Ctrl+/** or **F2** | Switch to the side chat and back |
+| **Ctrl+C** | Stop the turn or clear your draft. Press twice to leave |
+| **Ctrl+D** | Leave. A running turn keeps going |
+
+## Choose how much you see
+
+Type `/view` and one of `focus`, `normal`, `thinking` or `everything`.
 
 ## Choose a model
 
@@ -49,7 +123,7 @@ eigi remote-env add my-server --ssh user@example.com
 eigi --environment my-server
 ```
 
-Eigi installs itself on the server the first time.
+Eigi installs itself on the server the first time. In a chat, `/remote-env` moves between your servers and this computer.
 
 ## Fix a problem
 

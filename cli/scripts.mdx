@@ -13,6 +13,12 @@ eigi runtime start
 
 It stops by itself after ten quiet minutes. Add `--keep` to leave it running, and use `eigi runtime stop` when you are done.
 
+For a computer that runs scripts, schedules or chat apps every day, start Eigi each time you sign in:
+
+```bash
+eigi runtime install
+```
+
 ## Run one task
 
 ```bash
@@ -21,14 +27,19 @@ eigi exec --cwd . --permissions plan "Read this project and suggest three improv
 
 Eigi prints the answer and exits.
 
+<Note>
+  Add `--cwd .` to work in the folder you are in. Without it, Eigi uses the folder only if you already trust it. Otherwise it works in an empty scratch folder and cannot see your files.
+</Note>
+
 | Option | What it does |
 | --- | --- |
 | `--cwd <folder>` | The folder to work in |
+| `--worktree` | Work in a separate copy of your repository |
 | `--permissions plan` | Look only, change nothing |
 | `--permissions ask` | Stop and ask before changes |
 | `--permissions granted` | Do routine work in your folders |
 | `--file <path>` | Read the task from a file |
-| `--attach <path>` | Add a file to the task |
+| `--attach <path>` | Add a file to the task, up to 8 |
 | `--json` | Print each step as a line of JSON |
 | `--detach` | Start the task and return at once |
 
@@ -37,6 +48,10 @@ You can also pipe text in:
 ```bash
 git diff | eigi exec "Write a commit message for this change."
 ```
+
+## When nobody is there to answer
+
+With `--permissions ask`, Eigi asks you in the terminal. In a build or a scheduled job there is nobody to ask, so it stops the task and exits with code `4`. Use `plan` or `granted` there.
 
 ## Check the result
 
@@ -47,6 +62,7 @@ git diff | eigi exec "Write a commit message for this change."
 | `2` | The command was typed wrong |
 | `3` | The model's sign-in or key was refused |
 | `4` | Eigi needs a person to answer something |
+| `6` | Eigi is not running, or its version does not match this command |
 | `130` | You stopped it |
 
 For tasks you started with `--detach`, use `eigi list` to see them, `eigi watch` to follow one, and `eigi approve` or `eigi answer` when one needs you.

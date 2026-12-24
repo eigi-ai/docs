@@ -1,0 +1,77 @@
+---
+title: "Buddies and Rooms"
+description: "Talk to your Buddies, and put several on one task, from your terminal."
+---
+
+A [Buddy](/learn/buddies) is a teammate with one job and its own memory. A [Room](/learn/rooms) puts two or more of them on one task. You need Eigi CLI 1.8.0 or newer.
+
+## Talk to a Buddy
+
+In a chat, type `/buddies` to see your Buddies. From there you can chat with one, make one, change it or pause it.
+
+| Type | To |
+| --- | --- |
+| `/buddies` | See your Buddies, or make a new one |
+| `/buddies <buddy-name>` | Open the chat with that Buddy |
+| `/buddies eigi` | Come back to Eigi |
+
+## Work in a Room
+
+Type `/rooms` to open a Room, make one or archive one. Replies appear as they come in.
+
+| Type | To |
+| --- | --- |
+| `/rooms` | See your Rooms, or make a new one |
+| `/rooms <room-name> <message>` | Ask the Room. Everyone answers, or its lead picks who does |
+| `/rooms <room-name> @<buddy-name> <message>` | Ask one Buddy by name |
+
+## Use them from the shell
+
+The same things work outside a chat. Commands use ids, which the lists show.
+
+```bash
+eigi buddies list
+```
+
+```bash
+eigi buddies create Riya "You research markets and cite every source."
+```
+
+To talk to a Buddy, prepare its chat, then open it with the id you get back:
+
+```bash
+eigi buddies chat <buddy-id>
+```
+
+```bash
+eigi resume <id>
+```
+
+Make a Room with a title and at least two Buddies, then post to it:
+
+```bash
+eigi rooms create "Launch plan" <buddy-id> <buddy-id>
+```
+
+```bash
+eigi rooms post <room-id> "What is left before launch?"
+```
+
+To read the replies, open a chat and type `/rooms Launch plan`.
+
+To send someone a copy of a Buddy, use its id and their email. Eigi shows you what is in the copy before it sends:
+
+```bash
+eigi buddies share <buddy-id> name@example.com
+```
+
+## Every command
+
+| Command | What you can add |
+| --- | --- |
+| `eigi buddies` | `list`, `show`, `create`, `edit`, `chat`, `access`, `routines`, `share` |
+| `eigi rooms` | `list`, `create`, `show`, `members`, `post`, `archive` |
+
+<Note>
+  Buddies and Rooms are shared with Eigi Desktop on the same computer. One you make in the terminal shows in the app too.
+</Note>

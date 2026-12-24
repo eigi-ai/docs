@@ -164,6 +164,7 @@
             "pages": [
               "cli/install",
               "cli/chat",
+              "cli/buddies",
               "cli/scripts",
               "cli/commands"
             ]
