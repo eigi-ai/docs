@@ -1,0 +1,107 @@
+---
+title: "Use your chats from your phone"
+sidebarTitle: "Remote Control"
+description: "Turn on Remote Control to follow a chat on your computer, answer its questions and send it new work from the Eigi app."
+---
+
+Start something on your computer, leave your desk and carry on from your phone. With Remote Control, a chat in Eigi Desktop also shows in the Eigi app. Your computer still does the work, with the same files, model and permissions.
+
+## Before you start
+
+You need:
+
+- Eigi Desktop on a Mac, Windows or Ubuntu computer, up to date and signed in.
+- The [Eigi app](https://apps.apple.com/in/app/eigi/id6852111761) on an iPhone with iOS 26 or later. It is in the App Store in India.
+- The same Eigi account on both. There is no code to scan.
+
+## Turn it on for a chat
+
+1. On your computer, open the chat and click its name at the top.
+2. Turn on **Remote Control**.
+3. On your phone, open **More → Chats on your computer**. The chat is there a moment later.
+
+You can also type `/remote-control` in the chat, or use the switch in the chat's **Details**.
+
+To have it on for every new chat, open **Settings → General** and turn on **Use new chats from your phone**.
+
+## Try it
+
+1. On your computer, turn on Remote Control for a chat and send:
+
+   > Compare three project management apps for a team of five. Ask me about our budget before you start.
+
+2. Lock your computer's screen, but leave it awake and plugged in.
+3. Your phone tells you that Eigi needs your answer. Open the chat and answer.
+4. Read the result on your phone. When you are back, the whole chat is on your computer too.
+
+## What you can do from your phone
+
+- Read along while Eigi works, and open the steps it took.
+- Send messages. While Eigi works, a message adds to the work or changes it.
+- Send photos and files, up to 8 in one message and 10 MB each.
+- Answer questions, and approve or refuse a step.
+- See which files changed, line by line.
+- Change the model, the effort and when Eigi asks.
+- Open what Eigi made, such as files, charts, dashboards and designs.
+- Rename the chat, or stop the work.
+
+It works for your own chats with Eigi and with your Buddies. Rooms, side chats, chats from WhatsApp or other apps, and archived chats stay on your computer.
+
+## What you can do only at your computer
+
+- Turn on Remote Control.
+- Turn on **Full access**.
+- Type a password, or sign in to something for Eigi.
+
+## Get notified
+
+Your phone tells you when Eigi needs an answer and when it has finished. It stays quiet while you are at that chat on the computer.
+
+To change this, open **More → Notifications** in the Eigi app and look under **Chats on your computer**.
+
+## Keep your computer reachable
+
+Your phone can't wake your computer, so it has to be on, awake and online, with Eigi open. You can close Eigi's window. These settings are in **Settings → General**, under **Remote Control**:
+
+| Setting | What it does |
+| --- | --- |
+| **Keep this computer awake while a chat is open to your phone** | On at first. It works only while the computer is plugged in, and closing the lid still puts it to sleep |
+| **Open Eigi when you sign in to this computer** | Brings your chats back after a restart |
+
+If the computer goes to sleep, you can still read chats you opened on the phone before, and leave a message. It is sent when the computer is back. If that takes longer than a day, it isn't sent, and you can choose **Send again**.
+
+## Who can see your chats
+
+Only phones signed in to your Eigi account can open them. Messages are locked on one side and opened on the other, so Eigi's servers pass them on without being able to read or keep them.
+
+The first time a phone opens one of your chats, Eigi says so on your computer, with the phone's name. If you don't know the phone, choose **Your devices** in that message to see what is signed in to your account, and choose **Turn off all** in **Settings → General**.
+
+## Turn it off
+
+- **For one chat:** use the same switch, or open the chat's menu on your phone and choose **Turn off Remote Control**. You can turn it on again only at the computer.
+- **For all chats:** open **Settings → General** and choose **Turn off all** beside **Open to your phone now**.
+
+The chat goes on at your computer. Signing out of Eigi Desktop, or signing in with another account, turns it off for every chat.
+
+## In the terminal
+
+In [Eigi's terminal chat](/cli/chat), type `/remote-control` for a menu, or `/remote-control on` and `/remote-control off`. To close every chat to your phone:
+
+```bash
+eigi remote-control off
+```
+
+## Fix common problems
+
+| What you see | What to do |
+| --- | --- |
+| No **Remote Control** in the chat's menu | Update Eigi and check that you are signed in. In a new chat, send a message first. Rooms and side chats don't have it. |
+| The chat isn't on the phone | Check that both use the same account, and that the switch is on for that chat. |
+| "Your computer is asleep or offline." | Wake the computer and open Eigi. You can leave a message until then. |
+| "This network blocks Eigi's connection" | Try another network on the computer. Some offices block it. |
+| "Eigi there needs an update" | Update Eigi on the computer. |
+| "This app needs an update" | Update the Eigi app on the phone. |
+| "Is this still your computer?" | Normal after you installed Eigi again. If you didn't, choose **Don't connect**. |
+| On Ubuntu: "there isn't one it can use" | Set up a password store, such as GNOME Keyring or KWallet, and open Eigi again. |
+
+To write to Eigi from WhatsApp, Telegram, Slack, Discord or Instagram instead, see [Message Eigi from chat apps](/eigi-desktop/messaging).

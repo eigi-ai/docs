@@ -1,0 +1,85 @@
+---
+title: "Slack"
+description: "Add Eigi to your Slack workspace, choose its channels and let your team ask it for things."
+---
+
+Your team mentions **@Eigi** in a channel or sends it a direct message. Eigi does the work on your computer and answers in Slack.
+
+You need to be allowed to add apps to the workspace. In some workspaces, an admin has to approve it.
+
+## Add Eigi to Slack
+
+1. In Eigi, open **Settings → Plugins**. Under **Chat apps**, choose **Slack**, then **Add to Slack**.
+2. In your browser, pick the workspace at the top right and choose **Allow**.
+3. Back in Eigi, choose who answers: **Main** or **A Buddy**.
+4. Tick the channels Eigi should join and choose **Done**. You can add more later.
+5. In one of those channels, write:
+
+   > @Eigi write an agenda for a 30-minute planning meeting.
+
+<Tip>
+For direct messages that use your memory, apps and projects, turn on [This is me](/eigi-desktop/messaging#tell-eigi-which-account-is-yours) for your account.
+</Tip>
+
+## Add it to another channel
+
+In that Slack channel, send `/invite @Eigi`. A private channel needs this too.
+
+Eigi answers only in channels it is in, and only when someone tags it. To change who can use it in a channel, or let it answer every message, open the channel in **Settings → People**.
+
+Everyone in a channel you added can ask Eigi questions. Guests and people from other companies have to be let in one by one.
+
+## Give a channel its own rules
+
+On Slack's page, under **Channels**, choose **Open** beside a channel, or **Add** to pick one.
+
+| Setting | What it does |
+| --- | --- |
+| **Works on** | Ties the channel to a project. Each request gets its own copy of the project on a new branch |
+| **Where Eigi replies** | In the channel, as a reply, or in a new thread |
+| **Inside threads Eigi follows** | Whether people have to tag it again in a thread |
+| **Support role** | Who gets tagged when a person is needed |
+| **Model**, **Skills**, **Instructions** | How it answers here. Instructions can be up to 1,000 characters |
+
+Choose **Save changes**. The new rules count from the next message.
+
+You can also just ask, in any chat in Eigi:
+
+> Set up #support on Slack to answer customer questions, and tag me when a person is needed.
+
+Eigi shows everything it will set on one card and changes nothing until you say yes.
+
+## Let it work on code
+
+1. Open the channel's own settings and pick the project under **Works on**.
+2. In **Settings → People**, open the channel and turn on **Run commands**. Without it, Eigi can change files but can't test them.
+
+Then a teammate can write "@Eigi the login button is broken on small screens, please fix it" and follow the work in the thread. Your project itself changes only when someone asks for that and you approve it.
+
+## Make something happen by itself
+
+Under **More settings → Automations** you can add chat rules, such as "when someone reacts with 🆘, tag the support team" or "when a thread has been quiet for a day, ask if it is solved". Choose **Start from a template** to see examples.
+
+## Use your own Slack app
+
+If your company wants its own app and not Eigi's, choose **Use your own Slack app** in the first window. Eigi opens Slack with the details filled in, then asks for two tokens: the bot token (starts with `xoxb-`) and the app token (starts with `xapp-`). Send the bot a message, go back to Eigi and choose **Yes, that's me**.
+
+With your own app, messages don't wait at Eigi while your computer is off.
+
+## What Eigi's servers see
+
+With Eigi's own Slack app, messages pass through Eigi's servers on the way to your computer. The text is not kept there. While your computer is away, only a note of where the message is stays there, for up to 7 days, and your computer reads the message from Slack when it is back.
+
+## Remove Eigi from Slack
+
+On Slack's page, choose **Disconnect** under **Danger zone**. Eigi leaves the workspace, on every one of your computers. Slack chats on this computer stay.
+
+## Fix common problems
+
+| What you see | What to do |
+| --- | --- |
+| "Slack didn't finish" | **Allow** wasn't pressed, or an admin has to approve the app first. Choose **Try again** afterwards. |
+| No answer in a channel | Send `/invite @Eigi` there, then tag **@Eigi**. Check the channel in **Settings → People**. |
+| No answer to a direct message | In **Settings → People**, see if the person is waiting, or if **Private chat** is off on their page. |
+| "I can't take requests from you here yet" | The person hasn't been let in. Add them in **Settings → People**. |
+| "Eigi's app was removed from this workspace, or its access ended." | Choose **Add to Slack** again. |
