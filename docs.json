@@ -113,6 +113,8 @@
             "group": "Work with Eigi",
             "pages": [
               "eigi-desktop/projects",
+              "eigi-desktop/shared-projects",
+              "eigi-desktop/manage-shared-project",
               "eigi-desktop/models",
               "eigi-desktop/permissions",
               "eigi-desktop/creations",
@@ -125,8 +127,20 @@
               "eigi-desktop/plugins",
               "eigi-desktop/chrome-extension",
               "eigi-desktop/apps",
-              "eigi-desktop/messaging",
               "eigi-desktop/voice-agents"
+            ]
+          },
+          {
+            "group": "Phone and chat apps",
+            "pages": [
+              "eigi-desktop/remote-control",
+              "eigi-desktop/messaging",
+              "eigi-desktop/whatsapp",
+              "eigi-desktop/telegram",
+              "eigi-desktop/slack",
+              "eigi-desktop/discord",
+              "eigi-desktop/instagram",
+              "eigi-desktop/people"
             ]
           },
           {

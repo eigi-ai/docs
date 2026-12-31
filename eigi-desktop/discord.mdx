@@ -1,0 +1,85 @@
+---
+title: "Discord"
+description: "Add Eigi to your Discord server to answer questions, help in forums and work with your community."
+---
+
+People mention **@Eigi** in a channel and it answers there. You need **Manage Server** on the server you add it to.
+
+## Add Eigi to Discord
+
+1. In Eigi, open **Settings → Plugins**. Under **Chat apps**, choose **Discord**, then **Add to Discord**.
+2. In your browser, pick the server and choose **Authorize**.
+3. Back in Eigi, choose who answers, **Main** or **A Buddy**, then **Done**.
+4. In a channel on your server, write:
+
+   > @Eigi what can you help with here?
+
+Eigi sees the channels that its role can see. For a private channel, open that channel's settings in Discord and add Eigi under **Permissions**.
+
+<Note>
+With Eigi's own bot, only the person who added it can write to it in private. Everyone else talks to it in your server. If other people should write to it in private, use [your own bot](#use-your-own-discord-bot).
+</Note>
+
+## Choose who can use it
+
+Eigi answers when someone tags it. In **Settings → People**, open a channel to choose who can use Eigi there and whether it waits for a tag. **New channels**, at the end of the Discord tab, decides about the channels you haven't opened.
+
+To add one person, use their Discord user ID. To copy it, turn on **Developer Mode** in Discord's own settings, right-click the person and choose **Copy User ID**.
+
+## Give a channel its own rules
+
+On Discord's page, under **Server channels**, choose **Open** beside a channel, or **Add** to pick one.
+
+| Setting | What it does |
+| --- | --- |
+| **Where Eigi replies** | In the channel, as a reply, or in a new thread named after the question |
+| **Hide threads after** | When a quiet thread is hidden. One day at first |
+| **New forum posts** | Answers every new post in a forum without a tag |
+| **Roles that may use Eigi here** | Only people with these roles get an answer |
+| **Support role** | Who gets tagged when a person is needed |
+| **Works on** | Ties the channel to a project |
+| **Model**, **Skills**, **Instructions** | How it answers here |
+
+Choose **Save changes** when you are done.
+
+## An example: a help forum
+
+1. Make a forum channel called **help** in Discord.
+2. In any chat in Eigi, write:
+
+   > Set up #help on Discord to answer questions about our product, and tag me when a person is needed.
+
+3. Check the card that Eigi shows, then choose **Yes, set it up**.
+4. Open the channel's settings on Discord's page. Under **New forum posts**, choose **Answer every new post**, and save.
+
+When Eigi can't help, it tags you with a short note and stops answering in that post, so you can talk to the person. Tag it to bring it back.
+
+## Use your own Discord bot
+
+Choose this for a bot with its own name and picture, or one that people can write to in private.
+
+1. In the first window, choose **Use your own Discord bot**, then **Open Discord**.
+2. In Discord's developer page, choose **New Application**, open **Bot** and choose **Reset Token**. On the same page, turn on **Message Content Intent**.
+3. Paste the token in Eigi.
+4. Under **Which one is you?**, pick yourself.
+5. Choose **Add to a server** and pick your server.
+
+With your own bot, messages don't wait at Eigi while your computer is off.
+
+## What Eigi's servers see
+
+With Eigi's own bot, messages pass through Eigi's servers on the way to your computer. The text is not kept there. While your computer is away, only a note of where the message is stays there, for up to 7 days, and your computer reads the message from Discord when it is back.
+
+## Remove Eigi from Discord
+
+On Discord's page, choose **Disconnect** under **Danger zone**. Eigi's bot leaves the server. Discord chats on this computer stay.
+
+## Fix common problems
+
+| What you see | What to do |
+| --- | --- |
+| "Discord didn't finish" | **Authorize** wasn't pressed, or you don't have **Manage Server** on that server. Try again, or ask someone who has it. |
+| It answers in some channels only | Its role can't see the others. Add Eigi under **Permissions** in the channel's settings. |
+| It is in the server but never answers | Tag **@Eigi**. Then check the channel in **Settings → People**, and that Discord is on in Eigi. |
+| Your own bot sees no messages | Turn on **Message Content Intent** in Discord's developer page. |
+| It can't read older messages | Give its role **Read Message History** in Discord, and turn on **Read past messages** under **More settings**. |

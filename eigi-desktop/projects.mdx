@@ -1,24 +1,97 @@
 ---
 title: "Projects and files"
-description: "Keep a folder and its chats together, and make documents you can open."
+description: "Keep a folder, its chats and its rules together."
 ---
+
+A project is a folder on your computer, plus the chats about it. Eigi can read the files in the folder, save new ones there, and follow the rules you wrote for it.
+
+Make a project when you will come back to the same work: a client, a course, a trip, your accounts, a website. For one quick question, a normal chat is enough.
 
 ## Create a project
 
-1. Beside **Projects** in the sidebar, click **+**.
-2. Choose **Add a folder…** for a folder you have, or **New project…** to make one.
-3. Start a chat in the project. Type `@` to point Eigi at a file.
+Beside **Projects** in the sidebar, choose **+**. Then:
+
+- **Add a folder…** if the files are already in a folder. Nothing is moved or copied.
+- **New project…** if you are starting from nothing. Type a **Name**, choose **Change…** if the folder should be somewhere else, and choose **Create project**. **Instructions** are optional, and you can write them later.
+- **New shared project…** if other people should work in it with you. See [Work on a project together](/eigi-desktop/shared-projects).
+
+## Try it
+
+Point at the project in the sidebar and choose **+** to start a chat in it. Then send:
+
+> Look through this folder and tell me in five lines what is in it. Then suggest what I should tidy up first. Don't change anything yet.
+
+Type `@` in a message to point Eigi at one file, so it doesn't have to search.
+
+## What Eigi knows in a project
+
+| | What it is | Where you see it |
+| --- | --- | --- |
+| **The files** | Everything in the folder. Eigi opens what it needs for your task | In the folder, as always |
+| **The instructions** | Your rules for this project | The project's menu → **Instructions…** |
+| **Project notes** | Short facts Eigi learned here, such as where reports are saved | **Settings → Memory → Projects** |
+| **The chats** | Each chat keeps its own conversation | Under the project's name |
+
+A new chat in the project starts with the instructions and the notes. It doesn't start with everything you said in the other chats. If something should count in every chat, put it in the instructions.
+
+Notes from one project aren't used in another. To change one, tell Eigi in a chat there: "The reports now go in the Finance folder."
 
 ## Give a project instructions
 
-Open the project's menu and choose **Instructions…**. Eigi follows them in every chat there. For example:
+Open the project's menu (**⋯**) and choose **Instructions…**. Eigi follows them in every chat there, from the next message. For example:
 
-> Save meeting summaries in the notes folder. Keep them under one page.
+> Save meeting summaries in the notes folder. Keep them under one page. Write amounts in rupees. Never change anything in the "Signed" folder.
+
+Good instructions say where things go, how you like them, and what to leave alone. Short ones work best.
+
+Eigi keeps them in a file named `AGENTS.md` in the folder, so they travel with it. If the folder has a `CLAUDE.md`, Eigi follows that too.
 
 ## Make a document
 
 Ask for the kind of file you want and say who it is for:
 
-> Turn these meeting notes into a Word document. Start with a short summary, then a table of actions, owners and dates.
+> Turn these meeting notes into a Word document for my manager. Start with a short summary, then a table of actions, owners and dates.
 
-Eigi can make Word documents, spreadsheets, presentations and PDFs. Open the result from the reply, then ask for changes in the same chat.
+Eigi can make Word documents, spreadsheets, presentations and PDFs. They are saved in the project. Open the result from the reply, then ask for changes in the same chat.
+
+## Move a chat into a project
+
+- **Drag it** from **Recents** onto the project's name. Drag it onto the **Recents** heading to take it out again.
+- **Or use the chat's menu:** **Add to project**, **Change project** or **Remove from project**.
+- **Or use the folder button** by the message box, which shows the chat's project. For a new chat it says **Work in a project**.
+
+The chat keeps its history. Files stay where they are.
+
+## Keep the list tidy
+
+Everything here is in the project's menu. Open it with **⋯** or a right click.
+
+| Choose | What happens |
+| --- | --- |
+| **Pin to top** | It stays first in the list |
+| **Rename…** | Changes the name in Eigi |
+| **Open in Finder** | Opens the folder. On Windows and Ubuntu it has the name of your file manager |
+| **Open in editor** | Opens the folder in your code editor |
+| **Copy path** | Copies where the folder is |
+| **Remove from sidebar** | Takes the project off the list. Its chats move to **Recents**. Add the folder again and it comes back with its chats |
+| **Delete project…** | Deletes its chats, its notes and what Eigi remembers about it. This can't be undone |
+
+Neither one deletes your folder or your files.
+
+Before it deletes a project, Eigi shows what goes and what stays. Automations that work in the project are paused.
+
+## If the project is code
+
+When the folder is a Git repository, a button by the message box shows the branch. You can give a chat its own copy of the code, so it doesn't touch yours. See [Work on code](/eigi-desktop/code).
+
+## Fix common problems
+
+| What you see | What to do |
+| --- | --- |
+| A chat can't be moved | Wait until it has finished working. A chat with its own copy of the code (a worktree) can't be dragged |
+| A project says **Missing** | Its folder was moved, renamed or deleted. Put the folder back, or choose another one |
+| Eigi doesn't follow the instructions | They count from your next message. Check that you wrote them for this project, and keep them short and clear |
+| Eigi asks before it opens a file elsewhere | In **Ask first** and **Plan mode** it asks before it reads outside the project. [Choose another mode](/learn/control) |
+| A chat isn't under its project | Look in **Recents**, or press ⌘K (Ctrl+K on Windows and Ubuntu) and type a word from it |
+
+Next: [work on a project together](/eigi-desktop/shared-projects).

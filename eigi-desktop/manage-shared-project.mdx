@@ -1,0 +1,127 @@
+---
+title: "Manage a shared project"
+description: "For the owner: decide what Main can use, what it may cost, and who can do what."
+---
+
+This page is for the person who made the project. New to this? Start with [Work on a project together](/eigi-desktop/shared-projects).
+
+Open the project and choose **Settings** at the top. Only you see it.
+
+## Choose what Main can use
+
+Under **Can use**, tick what Main and the Buddies may use here. If you untick something, it stops at once.
+
+| Group | What is in it |
+| --- | --- |
+| **Plugins and connectors** | **GitHub**, **Connectors**, **Documents** |
+| **Skills and tools** | **Skills**, **Files**, **Web**, **Designs, dashboards and whiteboards**, **Pictures and speech**, **Commands and code**, **Browser** |
+
+**GitHub** and **Connectors** do nothing until you press **Choose** and pick the repositories, pages or folders. In a repository you picked, Main can push a new branch and open a pull request. It never merges, and never pushes to `main`. From Notion, Canva and Linear it only reads what you picked.
+
+Some things can't be used in a shared project at all: your mouse and screen, your chat apps, your passwords, your schedules, and Buddies you didn't add.
+
+### Commands depend on your computer
+
+| Your computer | Who can have Main run commands |
+| --- | --- |
+| **Mac** | Everyone with **Read & write**, inside the project |
+| **Windows** | Only you. The same goes for making documents |
+| **Ubuntu** | Nobody |
+
+## Set a spending limit
+
+You pay for what people ask Main to do. At first there is no limit.
+
+1. Choose **Settings → Spending**. It shows what today cost.
+2. Turn on **Limit for the project**, **Limit for each person**, or both.
+
+The limit for each person doesn't count for you. Both start again at midnight on your computer. When a limit is reached, Main and Buddies stop. People can still write to each other. **People** shows what each person used.
+
+## Choose the model
+
+**Settings → Model** sets the model for everyone in the project. It starts as your usual one.
+
+A personal plan, such as ChatGPT or Claude, can't pay for a shared project. Use your Eigi balance or your own key.
+
+## Change what a person can do
+
+Open **People** and choose the arrow beside a person.
+
+| You want to | Do this |
+| --- | --- |
+| Let them read only | Choose **Read** |
+| Quiet them for a while | Right click their name, then **Mute**: an hour, 8 hours, a day, or until you unmute them. They can still read |
+| Take them out | Choose **Remove from project…**. Copies they saved stay with them |
+
+## Decide about tools you're signed in to
+
+You may be signed in to tools such as AWS or Docker on your computer. When somebody else's request needs one, you get a card:
+
+| Choice | What it does |
+| --- | --- |
+| **Allow in this thread** | Everyone who can write there can have Main use that tool in this thread |
+| **Always allow in this project** | The same in every thread |
+| No | It isn't used for this request |
+
+**Settings → Your signed-in tools** lists every tool with **Ask me**, **Allow** or **Never**. You can take a permission back there.
+
+<Warning>
+Docker can open any file on your computer, not only the project's. Allow it only for people you trust with your whole computer.
+</Warning>
+
+## Sign in to a website for the project
+
+The project has a browser of its own, and it starts signed out. When a page needs an account, Main asks you. Choose **Sign in for this thread** or **Sign in for this project**, sign in on the page, and choose **Hand back**. Main doesn't see what you type, and nobody else sees the page while you have it.
+
+When somebody else asks for something on that website, paying, sending and deleting always ask you first. To sign out, open **Settings → Browser sign-ins**.
+
+## Choose when Main answers
+
+| Setting | What it does |
+| --- | --- |
+| **Answer without @ → In the chat** | Main answers messages that name nobody. Off at first, except while you are alone in the project |
+| **Answer without @ → In threads** | Whoever was asked first in a thread keeps answering |
+| **Wait for more messages** | Main waits up to 5 seconds, so messages sent close together get one answer |
+
+## Change settings by writing
+
+Tell Main in the project's chat, and it changes the setting:
+
+> @Main call this project Spring launch, and set a limit of 200 rupees a day for each person.
+
+What gives somebody access or can cost more shows you a card first. When somebody else asks for such a change, nothing changes.
+
+## Keep it available
+
+The others can work only while your computer is on and Eigi is running. In **Settings**, turn on **Keep this Mac awake** (**Keep this PC awake** on Windows). It counts while somebody else is in the project and the computer is plugged in. Closing the lid of a laptop still puts it to sleep.
+
+## Back up, move, stop or delete
+
+| Choose | What happens |
+| --- | --- |
+| **Save a backup…** | Puts the chat, people and files in one file. Folders you added aren't in it. Whoever has the file can read it |
+| **Stop sharing…** | Main and Buddies stop, and nobody can write. Everyone can still read what they have |
+| **Resume…** | Starts a stopped project again, within 90 days. You choose who comes back |
+| **Delete…** | Removes the chat and everything Eigi keeps of the project from your computer, for good. Your own folders, your Buddies and copies people saved stay |
+
+**To move the project to another computer:** ask everyone to pause, save a backup, and take the file to the new computer. Sign in to the same account there. Then choose **New shared project… → Open its backup… → Move it here**.
+
+## Fix common problems
+
+| What you see | What to do |
+| --- | --- |
+| **Pick a model** in the message box | Your usual model is paid by a personal plan. Pick another one for this project |
+| **This folder isn't where it was** | The folder was moved or renamed. Choose it again |
+| "Your sign-in ends …" | Choose **Sign in again**, or the project goes offline for the others |
+| "Stopped, because not enough is left …" | A daily limit is reached. Raise it in **Settings → Spending**, or wait until midnight |
+| **Off in Eigi's settings** beside something in **Can use** | Turn it on in Eigi first, with **Open settings** |
+| No **Resume…** on a stopped project | It stopped more than 90 days ago. Open a backup, or make a new one |
+
+## In the terminal
+
+Type `/shared` in a chat to open your projects and invites there. For scripts:
+
+```bash
+eigi shared list
+eigi shared send "Spring launch" "@Main what is still open?"
+```

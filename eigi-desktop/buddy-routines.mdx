@@ -3,7 +3,16 @@ title: "Routines and proactive help"
 description: "Let a Buddy do jobs on a schedule, and tell you when something matters."
 ---
 
-A **routine** is a job you set. **Proactive help** is the Buddy keeping an eye on things by itself. Both need Eigi open and your computer awake.
+A **routine** is a job you set. **Proactive help** is the Buddy keeping an eye on things by itself.
+
+| | Routine | Proactive help |
+| --- | --- | --- |
+| Who decides what to do | You | The Buddy, from your connected apps |
+| When | At the time you choose | A few times a day |
+| What it can do | The job you described | Only read, and tell you |
+| At first | None | On |
+
+Both need Eigi open and your computer awake. You can close the window, but don't quit Eigi. **Settings → General → Power** can keep the computer awake while Eigi works.
 
 ## Make a routine
 
@@ -15,12 +24,19 @@ Or use the settings:
 
 1. Open the Buddy's **Settings → Routines** and choose **New routine**.
 2. Say what it should do.
-3. Under **When**, choose **Every day**, **Every week** or another time.
-4. Choose **Run now** once, to see if the result is what you want.
+3. Under **When**, choose **Every few minutes**, **Every few hours**, **Every day**, **Every week** or **Custom**.
+4. Choose **Add routine**.
+5. Choose **Run now** once, to see if the result is what you want.
 
-Each routine has a switch, **History**, **Edit** and **Delete**. If one needs your OK, it shows **Waiting for your OK** and waits for you.
+Each routine has a switch, **Run now**, **History**, **Edit** and **Delete**. **History** keeps what it said each time.
 
-## Ideas
+You can also pause, resume or remove a routine by asking in the chat. To change what it does, use **Edit**.
+
+## Write a good routine
+
+Say where to look, what to give you, and what to do when there is nothing new.
+
+> Every Monday at 9, look at the Invoices folder. List what is unpaid for more than 30 days, with the name, the amount and the date. If there is nothing, say so in one line.
 
 | Buddy | Routine |
 | --- | --- |
@@ -28,6 +44,13 @@ Each routine has a switch, **History**, **Edit** and **Delete**. If one needs yo
 | Planner | On Mondays at 10, ask me how the plan is going |
 | Writer | On Fridays, three ideas for next week's posts |
 | Accounts helper | On the 1st, a list of unpaid invoices |
+
+## Good to know about routines
+
+- **It doesn't stop to ask.** When you set up a routine, you agree to its ordinary steps. Payments, deleting and other steps that always need your OK are skipped, and the result says so.
+- **If your computer was off,** a missed run happens once when Eigi is back.
+- **A run can take up to 60 minutes.** After five failed runs in a row, the routine pauses itself. Fix the cause, then switch it on again.
+- **It uses the Buddy's model,** and you pay as in a chat. A personal Claude or Grok plan can't pay for routines, so pick another model for the Buddy.
 
 ## Proactive help
 
@@ -41,22 +64,39 @@ It is on for new Buddies. Open the Buddy's **Settings → Proactive help** to ch
 | --- | --- | --- |
 | The switch | On or off | On |
 | **Notify me about** | Only important things, every update, or nothing | Important only |
-| **Check schedule** | When it looks | Three times a day: 8:30 AM, 1 PM and 6:30 PM |
+| **Check schedule** | When it looks, from every 15 minutes to once a day | Three times a day: 8:30 AM, 1 PM and 6:30 PM |
 | **Model for checks** | A cheaper model, only for this | The Buddy's model |
 | **Meeting reminders** | How long before a meeting it tells you | 20 minutes |
 | **Quiet hours** | When it must not disturb you | 9 PM to 8 AM |
 
-It reads the connected apps that this Buddy may use. To change them, open its **Settings → Skills and connectors**.
+It reads the connected apps that this Buddy may use. To change them, open its **Settings → Plugins**.
 
-Each check uses the model, so it costs a little. Fewer checks, or a cheaper **Model for checks**, cost less.
+### Answer an update
+
+An update shows in the Buddy's chat. Mark it as done, dismiss it, or snooze it: for an hour, until this evening, until tomorrow morning, or until a time you pick. You can also just write back: "Draft a reply to that."
+
+### Keep the cost down
+
+Each check uses the model, so it costs a little. There is no limit at first.
+
+- Choose fewer checks, or a cheaper **Model for checks**.
+- Open **Private follow-ups and spending** and set a **Daily limit (USD)**. It counts for the checks of all your Buddies together.
+- Turn proactive help off for Buddies that don't need it. A Writer rarely does.
+
+To stop the checks of every Buddy for a while, choose **Pause scheduled checks for all Buddies** on the same page.
 
 ## See what it did
 
 Open **Automations** in the sidebar, then **Runs**. The filter **Buddy checks** shows what was looked at and what was sent to you.
 
-## If you get no updates
+## Fix common problems
 
-- Eigi was closed, or the computer was asleep.
-- No app is connected yet. [Connect one](/eigi-desktop/plugins).
-- Notifications are off. Open **Settings → Notifications** and choose **Check notifications**.
-- The Buddy is paused.
+| What you see | What to do |
+| --- | --- |
+| No updates | Eigi was closed or the computer was asleep, it is in **Quiet hours**, or no app is [connected](/eigi-desktop/plugins) yet |
+| Updates in the chat, but no notification | Open **Settings → Notifications**. Check **Buddy updates**, then choose **Send a test** |
+| Updates stopped during the day | Your **Daily limit (USD)** is reached |
+| A routine doesn't run | Check its switch, and that the Buddy isn't paused |
+| A routine didn't do one step | That step needs your OK. Do it in the Buddy's chat, where it can ask you |
+
+For jobs that don't belong to a Buddy, see [Automations](/eigi-desktop/automations).

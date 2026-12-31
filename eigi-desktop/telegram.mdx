@@ -1,0 +1,65 @@
+---
+title: "Telegram"
+description: "Make a Telegram bot, connect it to Eigi and use it alone, with friends or in a group."
+---
+
+On Telegram, Eigi answers through a bot that belongs to you. Making one is free and takes a few minutes.
+
+## Connect Telegram
+
+It is easiest with Telegram open on the same computer, so you can copy and paste.
+
+1. In Eigi, open **Settings → Plugins**. Under **Chat apps**, choose **Telegram**, then **Connect**.
+2. Choose **Open BotFather**. BotFather is Telegram's own tool for making bots. Send it `/newbot` and answer its two questions: a name, and a username that ends in `bot`.
+3. BotFather sends back a token that looks like `123456789:AAE…`. Copy all of it.
+4. In Eigi, paste it under **Paste the bot token** and choose **Check**.
+5. Scan the code with your phone, or choose **Open Telegram on this computer**. Tap **Start** in the bot's chat.
+
+You are now the bot's owner, and nobody else can use it until you let them in. Try it:
+
+> Find three quiet places to stay in Coorg and put them in a table.
+
+<Warning>
+Anyone who has the token can control the bot. Don't share it. If it gets out, ask BotFather for a new one, then choose **Replace** on Telegram's page.
+</Warning>
+
+<Tip>
+For answers that use your memory, apps and projects, turn on [This is me](/eigi-desktop/messaging#tell-eigi-which-account-is-yours) for your account.
+</Tip>
+
+## Let someone else in
+
+1. Open **Settings → People**. Beside **People**, choose **Add**.
+2. Beside **Telegram**, choose **Copy link** and send it to the person.
+3. They open it and tap **Start**.
+
+Each link works once, for one person. Eigi tells you how many hours it lasts.
+
+## Use it in a group
+
+1. On Telegram's page, choose **Add to a group** and pick the group in Telegram.
+2. Make the bot an admin when Telegram asks, so that it can see when people tag it.
+3. Write a message in the group. It then shows in **Settings → People**, where you choose who can use Eigi there.
+
+In a group, Eigi waits until someone tags it or replies to it. To change that, open the group in **Settings → People** and look under **When it answers**.
+
+## Give a group its own rules
+
+On Telegram's page, under **Groups**, choose **Open** beside a group. You can set its model, skills and instructions, for example "Answer in Hindi, in short sentences." Choose **Save changes** when you are done.
+
+## Earlier messages
+
+Telegram doesn't let bots read old messages. To ask what you missed, first turn on **Keep a log of messages** under **More settings**. Eigi can then read what came in after that.
+
+## Disconnect Telegram
+
+On Telegram's page, choose **Disconnect** under **Danger zone**. Your chats stay in Eigi. To delete the bot itself, ask BotFather.
+
+## Fix common problems
+
+| What you see | What to do |
+| --- | --- |
+| "Telegram did not accept this token." | Copy the whole token from BotFather again and paste it. |
+| "Found @…, but something else is reading its messages." | Another program uses this bot. Stop it, or make a new bot for Eigi. |
+| "This code has run out" or "Nobody used it in time." | Choose **Get a new code**. Your token is still saved. |
+| It is silent in a group | Make the bot an admin. Then check in **Settings → People** that the group is let in, and tag the bot. |

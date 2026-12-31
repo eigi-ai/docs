@@ -1,35 +1,92 @@
 ---
-title: "Message Eigi from your phone"
-description: "Talk to Eigi from WhatsApp, Telegram, Slack, Discord or Instagram."
+title: "Message Eigi from chat apps"
+description: "Talk to Eigi from WhatsApp, Telegram, Slack, Discord or Instagram, and let other people talk to it too."
 ---
+
+Connect a chat app and you can write to Eigi from your phone, or let your team and customers write to it. Eigi reads the message on your computer, does the work there and answers in the same chat.
+
+## Pick an app
+
+| App | Good for | What you need |
+| --- | --- | --- |
+| [WhatsApp](/eigi-desktop/whatsapp) | Messaging Eigi yourself, or a number that answers customers | A phone with WhatsApp. To answer other people, a number that only Eigi uses |
+| [Telegram](/eigi-desktop/telegram) | Messaging Eigi yourself, friends and small groups | A Telegram account. You make a free bot in Telegram |
+| [Slack](/eigi-desktop/slack) | A team at work | Permission to add apps to the workspace |
+| [Discord](/eigi-desktop/discord) | A community or a help channel | **Manage Server** on the server |
+| [Instagram](/eigi-desktop/instagram) | Answering customers' direct messages | A Business or Creator account |
+
+Want to follow a chat you started on your computer, not start one in another app? Use [Remote Control](/eigi-desktop/remote-control).
 
 ## Connect an app
 
-Open **Settings → Plugins**. Under **Chat apps**, choose the app.
+1. Open **Settings → Plugins**.
+2. Under **Chat apps**, choose the app.
+3. Follow the steps on its page, listed above.
+4. Send Eigi a message from the app to test it.
 
-| App | What you do |
-| --- | --- |
-| WhatsApp | On your phone, open **Linked devices** and scan the code. Then message yourself and Eigi answers. |
-| Telegram | Make a bot with BotFather in Telegram and paste its token. |
-| Slack | Choose **Add to Slack** and approve it in your browser. |
-| Discord | Choose **Add to Discord** and pick your server. |
-| Instagram | Sign in with a Business or Creator account. Eigi can reply within 24 hours of a person's last message. |
+If you stop halfway, the app says **Finish connecting**. Choose it to go on.
 
 ## Tell Eigi which account is yours
 
-Open **Settings → People**, find your own account and choose **This is me**. Your private chat then works like the desktop, with your apps and projects.
+At first, your own account gets what any other person gets. To make your private chat work like the desktop, with your memory, apps and projects:
+
+1. Open **Settings → People** and open your own account.
+2. Turn on **This is me**, then choose **Yes, this is me**.
+
+This works in your private chat only, not in groups, and not on Instagram.
+
+<Warning>
+Anyone who can open that account can then act as you. If you lose your phone, turn **This is me** off. It stops at once.
+</Warning>
 
 ## Choose who can use it
 
-On the app's page, **Who can message Eigi** decides who gets an answer. Try it with one person before you open it to a group.
+At first, new people have to wait until you let them in. You do that in **Settings → People**, where you also choose what each person may ask for. See [Choose who can use Eigi](/eigi-desktop/people).
 
-In Slack and Discord, each channel can have its own people, model, skills and project. Mention **@Eigi** in the channel to start.
+## Choose who answers
 
-To have a Buddy answer instead, see [Buddies](/eigi-desktop/buddy-channels).
+Main answers at first. You can give a person, a group or a channel to a Buddy instead. See [Let a Buddy answer messages](/eigi-desktop/buddy-channels).
+
+## Commands you can type
+
+Type these in the chat. On Slack and Discord, start with `!` instead of `/`, for example `!stop`.
+
+| Command | What it does |
+| --- | --- |
+| `/new` | Starts a fresh conversation |
+| `/stop` | Stops what Eigi is doing |
+| `/status` | Shows the model and how long the chat has been going |
+| `/model` | Shows the model, or changes it for this chat |
+| `/approve`, `/deny` | Answers a step that waits for your OK |
+| `/help` | Lists every command |
+
+## Files and voice notes
+
+- People can send files up to 50 MB.
+- Eigi can turn voice notes of up to 25 MB into text.
+- Eigi can send files back on WhatsApp, Telegram, Slack and Discord, but not on Instagram.
+
+## When your computer is off or asleep
+
+Eigi answers from your computer, so it has to be on, with Eigi open.
+
+| App | What happens to new messages |
+| --- | --- |
+| Slack and Discord through Eigi's own app, and Instagram | They wait for up to 7 days. Eigi answers when the computer is back |
+| WhatsApp, Telegram, and your own Slack app or Discord bot | Eigi doesn't answer until the computer is back. Ask people to write again if they get no reply |
+
+To have answers at any hour, use [Eigi Computer](/learn/eigi-computer), which runs in the cloud.
+
+A chat app runs in one place at a time. To bring it to this computer from another one, open the app's page and choose **Move it here**.
 
 ## If Eigi does not reply
 
-1. Check that Eigi is open and your computer is awake.
-2. On the app's page, check **Run on this computer**. If the bot runs on another computer, choose **Move it here**.
-3. Check that the person is allowed, and that you mentioned **@Eigi** in a group.
-4. In Slack or Discord, look at **What the bot is allowed to do** and choose **Check again**.
+| Check | Where |
+| --- | --- |
+| Is Eigi open and the computer awake? | On the computer |
+| Is the app turned on, and does it run on this computer? | The switch at the top of the app's page. If it says **Runs on** another computer, choose **Move it here** |
+| Has the person or group been let in? | **Settings → People**, at the top, under **Waiting for you** |
+| Does the group wait for a tag? | The group's page in **Settings → People**, under **When it answers** |
+| Is the bot missing a permission? | On Slack, Discord and Telegram: **What the bot is allowed to do**, then **Check again** |
+
+"Waiting for an earlier request to finish." means Eigi is busy with other people. It starts by itself.
