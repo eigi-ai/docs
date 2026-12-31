@@ -1,0 +1,116 @@
+---
+title: "Eigi's own browser"
+description: "Let Eigi look things up, fill in forms and test pages in a browser beside your chat. You can watch and take over."
+---
+
+Eigi has a browser inside the app. Ask for something on the web and the page opens beside your chat. You see what Eigi does, and you can click and type in the same page.
+
+It is separate from your own browser. It doesn't know your bookmarks, your history or the websites you are signed in to.
+
+## Which browser to use
+
+| | Eigi's own browser | [Your Chrome](/eigi-desktop/chrome-extension) |
+| --- | --- | --- |
+| Set up | Nothing | Add the extension |
+| Signed in to your websites | Only where you sign in inside Eigi | Yes, as you are |
+| You can go on browsing | Yes, it is apart from your own windows | Yes, Eigi works in its own tab group |
+| Good for | Research, forms, prices, testing your own site | Websites where you are already signed in |
+
+Eigi uses its own browser unless you say otherwise. For the other one, say "use my Chrome".
+
+## Try it
+
+Send this in a new chat:
+
+> Open wikipedia.org, find the article about tea, and tell me in three sentences how green tea is made.
+
+The **Browser** tab opens in the right panel and shows each step. To open it yourself, press **Cmd+Shift+B** on Mac or **Ctrl+Shift+B** on Windows and Ubuntu.
+
+More to try:
+
+> Find three hotels in Goa under ₹4,000 a night for 14 to 16 February. Put name, price, rating and link in a table. Don't book anything.
+
+> Open the contact form on this page and fill it in with the details below. Stop before you send it.
+
+## Use the page yourself
+
+Click or type in the page at any time. Eigi waits while you do, and goes on when you stop for a moment.
+
+You can also browse by yourself: open the **Browser** tab, type an address and press **Enter**. Eigi sees the open tab when you send your next message, so you can ask about it:
+
+> What does this page say about returns?
+
+**Mark up** at the top of the page lets you draw or write on a picture of it and send that to the chat. Use it to point at things: "make this button bigger".
+
+## When a website needs you
+
+Some steps are only for you: signing in, a code from your phone, or a check that you are not a robot. Eigi doesn't do these. The page says that Eigi needs you.
+
+1. Choose **Take over**.
+2. Do the step on the page.
+3. Choose **Hand back** on the page, or **I've completed it** in the chat.
+
+Eigi looks at the page again and goes on.
+
+<Warning>
+Don't write passwords or codes in the chat. Type them on the page after you choose **Take over**. If Eigi shows a private card for a password, that is safe too: Eigi never sees what you type there.
+</Warning>
+
+### Staying signed in
+
+Your own chats share their sign-ins, so you sign in to a website once. On most computers this lasts after you restart Eigi.
+
+- **"Sign in with Google"** has to happen in your normal browser. Eigi shows a button that opens the website there. You are then signed in there, not in Eigi's browser. If Eigi should do the work, let it use [your Chrome](/eigi-desktop/chrome-extension), or sign in to that website another way.
+- **On a Mac,** the page's **⋯** menu has **Sign in with Chrome**. It takes over your sign-in for this one website from Chrome. macOS may ask for your password first.
+
+People who write to you from [chat apps](/eigi-desktop/messaging) don't get your sign-ins. Neither do [shared projects](/eigi-desktop/manage-shared-project).
+
+## What Eigi asks before it does
+
+| Eigi wants to | Does it ask? |
+| --- | --- |
+| Read a page, search, scroll | No |
+| Pay or order | Always, even with **Full access** |
+| Delete something, or give access to an account | Always, even with **Full access** |
+| Send, submit, post, book or upload | It depends on the chat's [permission mode](/eigi-desktop/permissions) |
+
+If a cookie banner is in the way, Eigi picks the choice that shares the least, such as **Reject**.
+
+A website can contain text that tries to give Eigi orders. Eigi treats what it reads on a page as information, not as your wish. Still, look at a card before you say yes.
+
+## Test your own website
+
+Eigi can open pages that run on your computer, such as `localhost:3000`:
+
+> Open localhost:3000, sign up with a test account, and tell me what breaks. Then try it at phone size.
+
+## Downloads
+
+What you download goes to your Downloads folder. A line under the page says when it is there. To see the list later, open **Settings → Browser and extension → Downloads**.
+
+## Settings
+
+Open **Settings → Browser and extension**.
+
+| Setting | What it does | At first |
+| --- | --- | --- |
+| **Real pages in the Browser pane** | You and Eigi use the same page. Off shows you a picture of it | On |
+| **Open links in Eigi's browser** | Links in answers open beside the chat, not in your own browser | Off |
+| **Clear browsing data** | Signs Eigi's browser out of every website. Your downloads stay | |
+| **Camera and microphone** | The websites that asked for them. **Reset** one and it asks again | Asks |
+| **Show full addresses** | Shows the whole address, not just the website | Off |
+| **Developer tools** | Adds **Inspect** to the page's **⋯** menu. Eigi can't use the page while they are open | Off |
+
+## Fix common problems
+
+| What you see | What to do |
+| --- | --- |
+| The page says Eigi needs you | Choose **Take over**, do the step, then **Hand back** |
+| **Resume control** instead of **Hand back** | The connection dropped for a moment. Choose it, then hand back |
+| The website is signed out again | Sign in again. On Ubuntu, sign-ins only last if GNOME Keyring or KWallet is set up |
+| The website doesn't let Eigi in | Some websites block this. Ask Eigi to use [your Chrome](/eigi-desktop/chrome-extension) |
+| "Eigi could not open" a page | Check the address and your internet, then choose **Try again** |
+| Eigi says a website is blocked after an unclear step | Open **Settings → Browser and extension → Blocked actions**. Look on the website what really happened, then answer there |
+| Your own browser opens when you click a link | Turn on **Open links in Eigi's browser** |
+
+Next: [let Eigi use the Chrome you already have](/eigi-desktop/chrome-extension).

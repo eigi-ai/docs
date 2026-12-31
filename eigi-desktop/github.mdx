@@ -1,0 +1,152 @@
+---
+title: "GitHub and pull requests"
+description: "Connect GitHub, let Eigi open pull requests, and have it fix failing checks for you."
+---
+
+Connect GitHub and Eigi can read your issues, open pull requests, look at failed checks and fix them. You choose which repositories it may use.
+
+If you are new to working on code with Eigi, read [Work on code](/eigi-desktop/code) first.
+
+## Connect GitHub
+
+1. Open **Settings → Git**.
+2. Under **GitHub**, choose **Connect GitHub**. Your browser opens.
+3. Choose the repositories Eigi may use. You can pick all of them or only some.
+4. Go back to Eigi. The page shows your account and **Repositories Eigi can access**.
+
+To add or remove a repository later, choose **Manage repository access** on the same page.
+
+### Two switches
+
+| Switch | Eigi may |
+| --- | --- |
+| **GitHub tools** | Read and write issues and pull requests, and read checks and logs |
+| **Code changes** | Write files with the GitHub tools, and merge pull requests |
+
+**Auto-fix**, further down, needs both.
+
+### Your own sign-in in the terminal
+
+The connection above is for Eigi's GitHub tools. When Eigi runs `git push` or `gh` as a command, it uses the sign-in you already have on your computer. If you have none yet, open your terminal and run these two once:
+
+```bash
+gh auth login
+```
+
+```bash
+gh auth setup-git
+```
+
+You need [GitHub's command-line tool](https://cli.github.com) for this.
+
+## Try it
+
+Start with something that changes nothing:
+
+> Show my open pull requests on GitHub. Which ones are waiting for me?
+
+> Read the open issues in my repository and pick the three that are easiest to fix. Tell me why.
+
+Then let it do one:
+
+> Fix issue 12. Run the tests, then open a pull request and explain the change in simple words.
+
+## Open a pull request
+
+You can ask for it, as above. Or use the **Changes** tab beside the chat:
+
+1. Look through the edits.
+2. Choose **Commit…**. Eigi puts a request in the message box. Change it if you like, then send it.
+3. Choose **Draft PR…** and do the same.
+
+Nothing is committed or sent to GitHub until you send the message.
+
+### What Eigi asks before it pushes
+
+| Eigi wants to | What happens |
+| --- | --- |
+| Commit on your computer | It follows the chat's [permission mode](/eigi-desktop/permissions) |
+| Push the branch it works on, after you asked for a push or a pull request | In **Auto** and **Full access** it does it. In **Ask first** it asks |
+| Push to `main` or another protected branch | It always asks |
+| Force push, or delete a branch | It always asks |
+| Merge from the **Merge…** button | You confirm it |
+
+If you ask only for an edit or a review, nothing leaves your computer.
+
+## Follow a pull request
+
+When Eigi opens a pull request in a chat, a card under the answer shows how it is doing: checks running, a check that failed, a conflict, comments, or ready to merge. For all pull requests of the chat, open **Changes → Pull requests**. There you see checks, reviews and **What happened**.
+
+Eigi looks for news every minute while checks run, and every five minutes after that. It has to be open for this.
+
+When something goes wrong, Eigi asks what to do. You can have it fix the problem now, or fix it and turn on **Auto-fix**.
+
+## Let Eigi fix problems by itself
+
+Turn on **Auto-fix** for a pull request, on its card or in **Changes → Pull requests**. It is off at first.
+
+Eigi then works on:
+
+- checks that fail
+- conflicts with the base branch
+- comments and changes a reviewer asks for
+
+It reads the log, makes the fix, runs the tests and pushes to that pull request only. It never force pushes and never merges. You see the work in the same chat.
+
+After three tries at the same problem, Auto-fix turns itself off and says why.
+
+<Note>
+Each fix uses your model, like a message from you. On a busy pull request that adds up. [Usage](/eigi-desktop/usage) shows what it cost.
+</Note>
+
+## Merge
+
+| Way | What it does |
+| --- | --- |
+| **Merge…** | Merges now. First you see the checks, the reviews and the merge method, and you confirm |
+| **Auto-merge** | GitHub merges it by itself once the required checks and reviews are done. Your repository must allow this |
+
+Both merge exactly the version you see. If somebody pushes in the meantime, GitHub refuses and nothing is merged.
+
+## Set your habits
+
+In **Settings → Git**, change what you want and choose **Save defaults**.
+
+| Setting | What it does | At first |
+| --- | --- | --- |
+| **Branch prefix** | How Eigi's branch names start | `eigi/` |
+| **Create draft pull requests by default** | New pull requests start as drafts | Off |
+| **Add Eigi as a co-author** | Adds Eigi to its commits on GitHub, and a line to its pull requests | On |
+| **Preferred merge method** | **Merge commit**, **Squash** or **Rebase** | **Merge commit** |
+| **Commit message guidance** | Your rules for commit messages | Empty |
+| **Pull request guidance** | Your rules for pull request texts | Empty |
+
+Good guidance is short: "Start with a verb. Say why, not only what. Add how to test it."
+
+If you don't want Eigi's name on your work, turn off **Add Eigi as a co-author**.
+
+## Buddies and shared projects
+
+- A [Buddy](/eigi-desktop/buddies) can have GitHub or not. Open its settings and look at **Plugins**.
+- In a [shared project](/eigi-desktop/manage-shared-project), you pick the repositories for that project. Main never pushes to `main` there and never merges.
+
+## Disconnect
+
+In **Settings → Git**, choose **Disconnect…** and confirm. Eigi loses GitHub access on this computer until you connect again. Your repositories and pull requests stay as they are.
+
+To remove Eigi from GitHub completely, uninstall it in GitHub's own settings, under **Applications**.
+
+## Fix common problems
+
+| What you see | What to do |
+| --- | --- |
+| **Needs attention**, or "reconnect" | Choose **Reconnect GitHub** |
+| A repository is missing | Choose **Manage repository access** and add it. A company's repository may need an owner's OK on GitHub |
+| You removed Eigi on GitHub | Choose **Install GitHub App**, then connect again |
+| A push asks for a username, or fails | Run `gh auth login` and `gh auth setup-git` in your terminal |
+| "Auto-fix needs GitHub turned on in Settings › Git" | Turn on both **GitHub tools** and **Code changes** |
+| Auto-fix stopped | It tried three times. Read **What happened**, tell Eigi what you know, then turn it on again |
+| **Auto-merge** can't be turned on | Allow auto-merge in the repository's settings on GitHub |
+| "No checks" | The repository has none, or they haven't started. It doesn't mean that everything passed |
+
+Next: [have Eigi review code before you merge](/eigi-desktop/code#review-code).
