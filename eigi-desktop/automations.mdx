@@ -1,20 +1,139 @@
 ---
 title: "Schedule work"
-description: "Have Eigi do a task by itself, at the times you choose."
+description: "Have Eigi do a job at the times you choose, check what it did, and fix it when something goes wrong."
 ---
 
-Ask in a chat. Say what to do, when, and where to send the result:
+Tell Eigi what to do and when. It does the job by itself at that time and puts the result in your chat.
 
-> Every weekday at 9 AM, summarize the new notes in this folder and send me the summary here.
+You need Eigi open and your computer awake at that time. Closing the window is fine, because Eigi stays in the menu bar or tray. Quitting Eigi stops it.
 
-## Check on it
+## Make your first schedule
 
-Open **Automations** in the sidebar and choose **Schedules**. For each one you can see the next run and what happened last time, and choose **Run now**, **Pause** or **Delete…**.
+There is no form to fill in. You ask in a chat:
 
-Choose **Run now** once to make sure the result is what you want.
+> Every weekday at 9 AM, find the three most important news stories about electric cars and give me one line for each, with the link.
 
-## Your computer needs to be on
+Eigi tells you when the job runs and where the result goes. Then try it at once, so you don't have to wait until tomorrow:
 
-Schedules run while your computer is awake and Eigi is open. Closing the window is fine, because Eigi stays in the menu bar or tray. Quitting Eigi stops it. If a repeating job was missed, it runs once when Eigi is back.
+1. Open **Automations** in the sidebar and choose **Schedules**.
+2. Choose the new job.
+3. Choose **Run now**.
+4. Read the result. If it isn't what you want, say so in the chat: "Make it five stories, and leave out prices."
 
-To keep your computer awake while Eigi works, open **Settings → General** and look under **Power**. For work that must run with your laptop closed, use [Eigi Computer](/learn/eigi-computer).
+## What you can ask for
+
+| You want | Say |
+| --- | --- |
+| A job that repeats | "Every Monday at 10, …" or "Every 30 minutes, …" |
+| A job for one time | "Tomorrow at 6 PM, …" |
+| A reminder | "Remind me at 4 PM to call the supplier" |
+| An end | "Every day at 8, for the next 10 days" |
+| Another place's time | "Every weekday at 9 AM New York time" |
+| A certain model | "Use a cheaper model for this job" |
+| A time limit | "Stop after 15 minutes" |
+| The result somewhere else | "Send the result to our team channel in Slack" |
+
+Sending to another chat or to other people needs your OK once, when you set it up. The [chat app](/eigi-desktop/messaging) has to be connected first.
+
+Times are in your own time zone unless you name another place.
+
+## Write a job that works alone
+
+Nobody is there to answer questions when the job runs. So say four things: where to look, what to make, how long it should be, and what to do when there is nothing new.
+
+> Every Friday at 4 PM, look at the files that changed this week in this folder. Write a summary of at most 10 lines: what is finished, what is still open. If nothing changed, say so in one line.
+
+Start the chat in the right [project](/eigi-desktop/projects) when the job needs files from a folder.
+
+A job can remember what it told you last time. Ask for it:
+
+> Every morning at 8, check this page for new job offers. Only tell me about ones you haven't shown me before.
+
+### Ideas
+
+| For | Job |
+| --- | --- |
+| Your shop | Each morning, compare our prices with these three websites |
+| Your team | On Fridays, turn this week's notes into a short update |
+| Your files | On the 1st, sort last month's receipts into one folder for each shop |
+| Yourself | On Sundays at 6 PM, ask me what I want to finish next week |
+
+Is it a job for one Buddy, with its own memory and its own way of working? Then make it a [routine](/eigi-desktop/buddy-routines).
+
+## What it may do without you
+
+Setting up a job is your OK for its ordinary steps, such as reading files or writing a report. It doesn't ask again each time.
+
+Steps that always need your OK, such as payments and deleting, are not done. The result says so.
+
+If you would rather decide each time, say it when you set up the job:
+
+> Every Monday at 9, write a reply to each new enquiry in this folder. Ask me before you send anything.
+
+Such a job stops and waits. You see a note that a job needs your OK. Choose **Review**, read what it wants to do, then **Approve** or **Deny**. You have 7 days. After **Approve**, the job runs again and may do only that one step.
+
+## Look after your schedules
+
+Open **Automations → Schedules**. Choose a job to see its next run, its last run and what it does.
+
+| Button | What it does |
+| --- | --- |
+| **Run now** | Runs it once, now |
+| **Pause** | It stops until you choose **Resume** |
+| **View all runs** | Everything it did before |
+| **Delete…** | Removes it for good. Its past results stay |
+
+To change the time or the task, ask in a chat: "Move the news job to 7:30."
+
+### See what happened
+
+**Automations → Runs** lists everything Eigi did by itself, newest first. Choose one to see why it ran, what Eigi did and the result. **Continue in a new chat** takes the result into a chat, so you can ask about it or go on working.
+
+### Choose when it tells you
+
+Open **Settings → Notifications → Scheduled jobs** and pick **Every run**, **When one fails** or **Never**. It starts on **When one fails**.
+
+## If your computer was off
+
+| Job | What happens |
+| --- | --- |
+| It repeats | It runs once, late, when Eigi is open again |
+| It was for one time, and is less than a day late | It runs late |
+| It was for one time, and is more than a day late | It doesn't run. Eigi tells you, and the job shows **Missed** |
+
+A late result can be useless, such as a morning summary in the evening. Then say "skip it if you miss it", or "only if you are less than an hour late".
+
+To keep your computer from going to sleep, open **Settings → General** and turn on **Keep computer awake while Eigi works**. It helps while a job runs. It doesn't wake a sleeping computer, and closing the lid still puts it to sleep.
+
+For jobs that must run at night or with your laptop closed, use [Eigi Computer](/learn/eigi-computer). It is always on.
+
+## What it costs
+
+Each run uses a model, and you pay as in a chat. A job uses the model of the chat you made it in, unless you name another one.
+
+- Every 30 minutes means 48 runs a day. Ask yourself if once in the morning is enough.
+- Claude, Grok and Antigravity plans can't pay for scheduled jobs. Your Eigi balance, your own key and a ChatGPT plan can.
+- Open [**Usage → Activity**](/eigi-desktop/usage) to see what a run cost.
+
+## Good to know
+
+- A run can take up to 60 minutes. When the time is up, Eigi sends what it has so far.
+- If a job fails five times in a row, it pauses itself and tells you. Fix the cause, then choose **Resume**.
+- Without internet, Eigi waits and tries again. That doesn't count as a failure.
+
+## Fix common problems
+
+| What you see | What to do |
+| --- | --- |
+| The job didn't run | Was Eigi open and the computer awake? Is the job **Paused**, or does it wait for your OK? |
+| It ran, but nothing arrived | Open it under **Runs** to see where the result went. Check that the chat app is still connected |
+| It says a step was not done | The step always needs your OK. Do it yourself, or set up the job again with "ask me first" |
+| It stopped before the end | It ran out of time. Split it into two jobs, or ask for less |
+| **Last run failed** | Choose the job and read **What happened last time** |
+| It paused itself | It failed five times. Fix the cause, then choose **Resume** |
+| **Missed** | Its time passed while Eigi was closed. Ask for it again in a chat |
+| "This schedule has made all its runs" | It is finished. Ask for a new one |
+| It tells you the same thing every day | Say "only tell me what is new since last time" |
+| Too many notifications | Set **Scheduled jobs** to **When one fails** |
+
+Next: [let a Buddy have its own routines](/eigi-desktop/buddy-routines).
