@@ -119,7 +119,8 @@
               "eigi-desktop/permissions",
               "eigi-desktop/voice-calls",
               "eigi-desktop/creations",
-              "eigi-desktop/automations"
+              "eigi-desktop/automations",
+              "eigi-desktop/memory"
             ]
           },
           {
